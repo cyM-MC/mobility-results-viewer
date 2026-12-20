@@ -5,8 +5,8 @@ const selected=()=>cells.find(c=>c.week===Number(E('week').value)&&c.bin===Numbe
 const title=(kind)=>catalog[kind][E(kind==='regions'?'region':kind==='categories'?'category':'group').value];
 let publishedData;
 async function get(url){
- if(url==='/api/catalog'){const r=await fetch('./catalog.json');if(!r.ok)throw Error('暂时无法读取目录。');return r.json();}
- if(!publishedData){const r=await fetch('./display-data.json');if(!r.ok)throw Error('暂时无法读取结果，请稍后重试。');publishedData=await r.json();}
+ if(url==='/api/catalog'){const r=await fetch('./catalog.json?v=20261220-ob2');if(!r.ok)throw Error('暂时无法读取目录。');return r.json();}
+ if(!publishedData){const r=await fetch('./display-data.json?v=20261220-ob2');if(!r.ok)throw Error('暂时无法读取结果，请稍后重试。');publishedData=await r.json();}
  const q=new URLSearchParams(url.split('?')[1]);const v=publishedData.find(r=>r.region===q.get('region')&&r.category===q.get('category')&&r.group===q.get('group'));
  if(!v)throw Error('没有找到该条件的结果。');return {cells:v.cells};
 }
