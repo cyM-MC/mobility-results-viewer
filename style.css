@@ -9,3 +9,5 @@
 .ob-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ob-panels svg{width:100%;height:auto;display:block}@media(max-width:800px){.ob-panels{grid-template-columns:1fr}}
 
 .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:first-child{grid-column:1/-1}.controls select{font-size:13px}#selection{overflow-wrap:anywhere}@media(min-width:1000px){.controls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.page-nav{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.page-nav a{color:var(--teal);padding:8px 12px;background:white;border:1px solid var(--line);border-radius:6px;text-decoration:none}.reading-heading{margin-top:44px}html{scroll-behavior:smooth}section[id]{scroll-margin-top:20px}
