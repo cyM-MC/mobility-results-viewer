@@ -3,3 +3,5 @@
 .report-gallery img{display:block;width:100%;height:auto;margin:18px 0}.report-gallery details{border-top:1px solid var(--line);padding:16px 0}.report-gallery summary{cursor:pointer;font-weight:600;font-size:17px}.report-gallery h2{margin-top:20px}
 
 .practical-insights article{padding:18px 0;border-top:1px solid var(--line)}.practical-insights h3{font-size:18px;margin:8px 0 12px}.practical-insights li{margin:10px 0}
+
+.ob-figure{margin:22px 0}.ob-figure img{width:100%;height:auto;display:block}.ob-figure figcaption{color:var(--muted);font-size:13px;margin-top:12px}#ob-calculation li{margin:12px 0}#ob-calculation .formula{background:#edf5f5;padding:16px 20px;border-radius:8px;overflow-wrap:anywhere}
