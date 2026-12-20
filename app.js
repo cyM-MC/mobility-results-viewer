@@ -5,8 +5,8 @@ const selected=()=>cells.find(c=>c.week===Number(E('week').value)&&c.bin===Numbe
 const title=(kind)=>catalog[kind][E(kind==='regions'?'region':kind==='categories'?'category':'group').value];
 let publishedData;
 async function get(url){
- if(url==='/api/catalog'){const r=await fetch('./catalog.json?v=20261220-ob2');if(!r.ok)throw Error('暂时无法读取目录。');return r.json();}
- if(!publishedData){const r=await fetch('./display-data.json?v=20261220-ob2');if(!r.ok)throw Error('暂时无法读取结果，请稍后重试。');publishedData=await r.json();}
+ if(url==='/api/catalog'){const r=await fetch('./catalog.json?v=20261220-bilingual1');if(!r.ok)throw Error('暂时无法读取目录。');return r.json();}
+ if(!publishedData){const r=await fetch('./display-data.json?v=20261220-bilingual1');if(!r.ok)throw Error('暂时无法读取结果，请稍后重试。');publishedData=await r.json();}
  const q=new URLSearchParams(url.split('?')[1]);const v=publishedData.find(r=>r.region===q.get('region')&&r.category===q.get('category')&&r.group===q.get('group'));
  if(!v)throw Error('没有找到该条件的结果。');return {cells:v.cells};
 }
@@ -40,5 +40,5 @@ function render(){if(!cells.length)return;const w=+E('week').value,b=+E('bin').v
  const hm=E('heatmap');hm.innerHTML='<span class="label">km / 周</span>'+Array.from({length:12},(_,i)=>'<span class="label">'+(i+1)+'</span>').join('');
  for(let j=0;j<7;j++){const label=document.createElement('span');label.className='label';label.textContent=catalog.bins[j];hm.appendChild(label);for(let k=1;k<=12;k++){const a=cells.find(v=>v.bin===j&&v.week===k),btn=document.createElement('button');btn.textContent=a.supported?fmt(a.index,0):'—';btn.style.background=a.supported?heatColor(a.index):'#d9dfe0';btn.className=j===b&&k===w?'active':'';btn.title=catalog.bins[j]+' km / 第'+k+'周 / '+(a.supported?fmt(a.index,2):'支持不足');btn.onclick=()=>{E('week').value=String(k);E('bin').value=String(j);render();};hm.appendChild(btn);}}
  E('table').innerHTML=dr.map((a,i)=>`<tr class="${i===b?'selected':''}"><td>${catalog.bins[i]} km</td><td>${a.supported?fmt(a.index,2):'—'}</td><td>${a.supported?fmt(a.low,2)+' – '+fmt(a.high,2):'—'}</td><td>${a.supported?'可查看':'支持不足，不展示数值'}</td></tr>`).join('');}
-async function init(){try{catalog=await get('/api/catalog');for(const [id,key] of [['region','regions'],['category','categories'],['group','groups']]){for(const [v,label] of Object.entries(catalog[key]))E(id).add(new Option(label,v));E(id).onchange=load;}catalog.bins.forEach((v,i)=>E('bin').add(new Option(v+' km',String(i))));for(let w=1;w<=12;w++)E('week').add(new Option('第'+w+'周 · 第'+(7*w-6)+'–'+7*w+'天',String(w)));E('category').value='transport';E('week').value='4';E('bin').value='3';E('week').onchange=render;E('bin').onchange=render;await load();}catch(e){E('status').textContent=e.message;}}
+async function init(){try{catalog=await get('/api/catalog');for(const [id,key] of [['region','regions'],['category','categories'],['group','groups']]){for(const [v,label] of Object.entries(catalog[key]))E(id).add(new Option(label,v));E(id).onchange=load;}catalog.bins.forEach((v,i)=>E('bin').add(new Option(v+' km',String(i))));for(let w=1;w<=12;w++)E('week').add(new Option('第'+w+'周 / Week '+w+' · '+(7*w-6)+'–'+7*w+'天 / days',String(w)));E('category').value='transport';E('week').value='4';E('bin').value='3';E('week').onchange=render;E('bin').onchange=render;await load();}catch(e){E('status').textContent=e.message;}}
 init();
