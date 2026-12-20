@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>灾后出行韧性 · 大白话完整分析报告</title>
+  <title>灾后出行韧性 · 完整分析报告</title>
   <style>
     :root {
       --bg: #f6f8f9;
@@ -59,39 +59,58 @@
       background: linear-gradient(135deg, #163b47 0%, #1e5f74 100%);
       color: #fff;
       border-radius: 16px;
-      padding: 32px 34px;
-      margin-bottom: 24px;
+      padding: 30px 34px;
+      margin-bottom: 22px;
     }
     .hero .eyebrow {
       font-size: 12px;
       letter-spacing: 1px;
-      text-transform: uppercase;
       opacity: 0.85;
       margin: 0 0 8px;
     }
-    .hero h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.3; }
-    .hero p { margin: 0; font-size: 15.5px; opacity: 0.94; max-width: 820px; }
+    .hero h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 15px; opacity: 0.94; max-width: 840px; }
 
-    .tldr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    /* Four stacked row items */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin-bottom: 26px;
     }
-    .tldr-card {
+    .summary-item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 16px 18px;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 1px 4px rgba(15, 40, 50, 0.03);
     }
-    .tldr-card.warn { border-top-color: var(--warn); }
-    .tldr-card.good { border-top-color: var(--good); }
-    .tldr-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
-    .tldr-card p { margin: 0; font-size: 13.8px; color: var(--muted); }
+    .summary-item.warn { border-left-color: var(--warn); }
+    .summary-item.good { border-left-color: var(--good); }
+    .item-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .summary-item.warn .item-num { background: var(--warn-soft); color: var(--warn); }
+    .summary-item.good .item-num { background: var(--good-soft); color: var(--good); }
+    .item-body h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+    .item-body p { margin: 0; font-size: 14.2px; color: var(--muted); }
 
     .part-banner {
-      margin: 34px 0 16px;
+      margin: 32px 0 16px;
       padding: 14px 20px;
       background: var(--accent-soft);
       border-left: 5px solid var(--accent);
@@ -113,17 +132,49 @@
       box-shadow: 0 2px 8px rgba(15, 40, 50, 0.03);
     }
     section.card h3 {
-      margin: 0 0 10px;
-      font-size: 19px;
+      margin: 0 0 12px;
+      font-size: 18.5px;
       color: #133440;
     }
+    .formula-box {
+      background: #f4f7f9;
+      border: 1px solid #d7e2e8;
+      border-left: 4px solid #3c6475;
+      border-radius: 8px;
+      padding: 13px 18px;
+      margin: 12px 0 16px;
+      font-size: 14px;
+    }
+    .formula-box .f-title {
+      font-weight: 700;
+      color: #1c3d4a;
+      margin: 0 0 6px;
+      font-size: 13.5px;
+    }
+    .formula-line {
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Times New Roman", serif;
+      background: #ffffff;
+      border: 1px solid #e4ecef;
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin: 6px 0;
+      font-size: 13.8px;
+      color: #102a33;
+      overflow-x: auto;
+    }
+    .formula-note {
+      margin: 6px 0 0;
+      font-size: 13.2px;
+      color: var(--muted);
+    }
+
     .plain-box {
       background: #f9fbfc;
       border: 1px solid #e3ecef;
       border-radius: 10px;
-      padding: 15px 18px;
+      padding: 14px 18px;
       margin: 14px 0 18px;
-      font-size: 14.8px;
+      font-size: 14.6px;
     }
     .plain-box.highlight {
       background: var(--warn-soft);
@@ -133,11 +184,11 @@
       background: var(--good-soft);
       border-color: #c2e5dc;
     }
-    .plain-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .plain-box ul { margin: 6px 0 0; padding-left: 20px; }
     .plain-box li { margin-bottom: 6px; }
 
     .fig-wrap {
-      margin: 18px 0 10px;
+      margin: 18px 0 8px;
       text-align: center;
     }
     .fig-wrap img {
@@ -186,74 +237,95 @@
 </head>
 <body>
   <header>
-    <span class="brand">MOBILITY OBSERVATORY · 大白话完整分析报告</span>
+    <span class="brand">MOBILITY OBSERVATORY · 完整分析报告</span>
     <nav class="nav-links">
-      <a href="#part1">一、对齐 Nature Medicine 版</a>
-      <a href="#nm-fig2">五地区与冲击拆解</a>
-      <a href="#nm-fig3">六类场所对比</a>
-      <a href="#nm-fig4">谁最吃亏（医疗）</a>
-      <a href="#part2">二、距家距离延伸</a>
-      <a href="#part3">三、原因拆解</a>
+      <a href="#metrics">指标与公式</a>
+      <a href="#sec-regions">五地区对比</a>
+      <a href="#sec-functions">六类场所</a>
+      <a href="#sec-equity">医疗人群差异</a>
+      <a href="#sec-distance">距家距离延伸</a>
+      <a href="#sec-drivers">影响因素</a>
       <a class="btn-back" href="./index.html">← 返回交互总览页</a>
     </nav>
   </header>
 
   <main>
     <div class="hero">
-      <p class="eyebrow">2011 东日本大地震 · 五地区 12 周出行大数据</p>
-      <h1>地震来了之后，大家的出行怎么扛、怎么恢复？</h1>
-      <p>这份报告把整套实验分成了清晰的两部分：<b>第一部分</b>完全按照 <i>Nature Medicine</i> (2024) 的算法和出图逻辑，用严格单一距离档（距家 10–20 公里）把五地区、六类场所、三类人群的结果清清楚楚算了一遍；<b>第二部分</b>再把我们独有的“距家远近（0–1 公里到 100 公里以上）× 六类场所”叠加上去，找出真正最痛的距离段和背后的原因。全文尽量说大白话，不堆砌晦涩术语。</p>
+      <p class="eyebrow">2011 东日本大地震 · 五地区 12 周出行数据</p>
+      <h1>灾后居民出行的抗跌、恢复与空间转移</h1>
+      <p>本报告分为两部分：第一部分固定在距家 10–20 公里（中远距离）与 0–1 公里（家门口）两个独立距离档，从五地区、六类场所、三类人群三个角度评估灾后出行的抗跌、恢复和就近替代；第二部分展开全部 7 档距家距离与 6 类场所的组合，并拆解背后的主要影响因素。</p>
     </div>
 
-    <div class="tldr-grid">
-      <div class="tldr-card warn">
-        <h3>1. 别人能退回家门口，只有福岛连家门口都一起跌</h3>
-        <p>宫城、岩手、千叶远处去不了时，家门口 0–1 公里活动反而涨了 8%–10%；唯独福岛（地震+核事故）连家门口也跌了 3.5%，远近一起受损。</p>
+    <div class="summary-list">
+      <div class="summary-item warn">
+        <div class="item-num">1</div>
+        <div class="item-body">
+          <h3>宫城、岩手、千叶能退回家门口，只有福岛连家门口都一起跌</h3>
+          <p>远处去不了时，宫城、岩手、千叶的家门口（0–1 公里）活动反而比平时多出 8%–10%；唯独福岛（地震叠加核事故）连家门口也比平时少了 3.5%，远近一起受损。</p>
+        </div>
       </div>
-      <div class="tldr-card">
-        <h3>2. 看病和上学最抗跌，坐车和上班最难恢复</h3>
-        <p>东北重灾三县里，医疗和教育最快缓过来（3.3–3.7 周回到 9 成）；交通站点和办公跌得最深、拖得最久（要 4.3–5.3 周）。</p>
+      <div class="summary-item">
+        <div class="item-num">2</div>
+        <div class="item-body">
+          <h3>看病和上学最稳，坐车和上班最难恢复</h3>
+          <p>东北重灾三县里，医疗和教育在 3.3–3.7 周就能回到平时的九成；交通站点和办公跌得最深、拖得最久，需要 4.3–5.3 周才能缓过来。</p>
+        </div>
       </div>
-      <div class="tldr-card warn">
-        <h3>3. 平时走不远的人，灾后看病反而最吃亏</h3>
-        <p>平时跑得远的人可以“退回”家门口看病（+15.8%）；平时本来就走不远的人“退无可退”，家门口看病反而少了 2.8%。</p>
+      <div class="summary-item warn">
+        <div class="item-num">3</div>
+        <div class="item-body">
+          <h3>平时走不远的人，灾后看病反而最吃亏</h3>
+          <p>平时跑得远的人可以“退回”家门口 1 公里内看病（灾后反而涨了 15.8%）；平时本来就走不远的人没有退路，家门口看病反而比平时少了 2.8%。</p>
+        </div>
       </div>
-      <div class="tldr-card good">
-        <h3>4. 离家 20–50 公里是最痛区，1–5 公里是转折点</h3>
-        <p>0–1 公里大多在涨，过了 1–5 公里开始往下掉，20–50 公里跌得最狠（最多跌 43%），而 100 公里以上反涨（外地避难）。</p>
+      <div class="summary-item good">
+        <div class="item-num">4</div>
+        <div class="item-body">
+          <h3>离家 20–50 公里跌得最狠，1–5 公里是涨跌转折点</h3>
+          <p>离家 0–1 公里大多比平时多，过了 1–5 公里开始往下掉，20–50 公里跌得最深（最多跌 43.3%），而 100 公里以上反涨（外地避难流动）。</p>
+        </div>
       </div>
     </div>
 
-    <section class="card">
-      <h3>先花 30 秒看懂这 4 个数字（大白话版）</h3>
-      <div class="plain-box">
-        <ul>
-          <li><b>抗跌恢复分（<i>r</i>，满分 1.00）：</b>看这 12 周里大家一共少出门了多少。越接近 1.00 说明越稳；和 <i>Nature Medicine</i> 算法完全一致，<b>只算低于平时的缺口</b>，不让后面反弹多出来的部分把前面受的伤“糊弄”过去。</li>
-          <li><b>最多跌了多少（<i>α</i>）：</b>地震一来最惨那一周，比平时少了百分之多少。</li>
-          <li><b>几周缓过劲（<i>T</i>）：</b>从跌下去开始，到重新回到平时 90% 水平，一共花了几周（没跌破 90% 就是 0 周）。</li>
-          <li><b>家门口顶上多少（<i>ρ</i><sub>local</sub>）：</b>地震头 4 周，离家 0–1 公里内的活动比平时多了还是少了。<b>正数</b>说明大家退回家门口就近解决了；<b>负数</b>说明连家门口都一起萎缩了。</li>
-        </ul>
+    <!-- METRICS & FORMULAS -->
+    <section class="card" id="metrics">
+      <h3>核心指标定义与计算公式</h3>
+      <p>每周先按相同星期几和共同有记录的小时，算出灾后访问累计量 <i>O<sub>t</sub></i> 与灾前参考累计量 <i>B<sub>t</sub></i>，得到第 <i>t</i> 周的维持率 <i>R<sub>t</sub></i>（<i>t</i> = 1, 2, …, 12）。在此基础上计算 4 个汇总指标：</p>
+      <div class="formula-box">
+        <p class="f-title">1. 每周维持率 R<sub>t</sub> 与 12 周抗跌恢复分 r（取值 0 到 1）</p>
+        <div class="formula-line">R<sub>t</sub> = O<sub>t</sub> / B<sub>t</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = 1 − (1 / 12) · Σ<sub>t=1..12</sub> max(0, 1 − R<sub>t</sub>)</div>
+        <p class="formula-note">说明：r 只累计低于平时（R<sub>t</sub> &lt; 1）的缺口，高于 1 的周记为 0 损失，避免后期反弹把前期的受损抵消掉。r 越接近 1，说明整体越稳。</p>
+      </div>
+      <div class="formula-box">
+        <p class="f-title">2. 最大跌落深度 α 与 恢复至 90% 所需周数 T<sub>90</sub></p>
+        <div class="formula-line">α = max(0, 1 − min<sub>t</sub> R<sub>t</sub>) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; T<sub>90</sub> = min{ t ≥ t<sub>min</sub> | R<sub>t</sub> ≥ 0.90 }</div>
+        <p class="formula-note">说明：α 表示最差那一周比平时少了多少比例；T<sub>90</sub> 表示从跌到谷底（第 t<sub>min</sub> 周）起，重新回到平时 90% 水平所需的周数（若从未跌破 90%，记为 0 周）。</p>
+      </div>
+      <div class="formula-box">
+        <p class="f-title">3. 家门口代偿 ρ<sub>local</sub>（灾后前 4 周，0–1 km）</p>
+        <div class="formula-line">ρ<sub>local</sub> = ( Σ<sub>t=1..4</sub> O<sub>t, 0–1 km</sub> ) / ( Σ<sub>t=1..4</sub> B<sub>t, 0–1 km</sub> ) − 1</div>
+        <p class="formula-note">说明：正值表示灾后前 4 周家门口 1 公里内的活动比平时多（就近顶上）；负值表示连家门口的活动也比平时少。</p>
       </div>
     </section>
 
     <!-- PART 1 -->
-    <div class="part-banner" id="part1">
-      <h2>第一部分：完全对齐 <i>Nature Medicine</i> (2024) 的一版实验结果</h2>
-      <p>严格固定在<b>距家 10–20 公里</b>这一档计算（不把不同距离硬加在一起，和你们原来的图口径 100% 一致），家门口代偿固定看 <b>0–1 公里</b>。</p>
+    <div class="part-banner" id="sec-regions">
+      <h2>第一部分：五地区、六类场所与三类人群的核心结果</h2>
+      <p>中远距离严格固定在单一距离档 <b>10–20 公里</b>（不跨距离档合并，与页面原有单档口径一致），家门口代偿固定看 <b>0–1 公里</b>。</p>
     </div>
 
-    <section class="card" id="nm-fig2">
-      <h3>图 1（对齐原文 Fig. 2 a–d）：五个地区谁跌得最狠、谁恢复最快、谁能在家门口顶上？</h3>
+    <section class="card">
+      <h3>1. 五地区对比：跌落深度、恢复速度与家门口代偿</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>地区（离震中多远）</th>
-              <th>抗跌恢复分 <i>r</i>（满分 1）</th>
-              <th>最惨时跌了多少</th>
-              <th>回到 90% 要几周</th>
-              <th>家门口 0–1 km 顶上多少</th>
-              <th>一句话总结</th>
+              <th>地区（距震中）</th>
+              <th>抗跌恢复分 <i>r</i></th>
+              <th>最大跌落 <i>α</i></th>
+              <th>回到 90% 周数 <i>T</i><sub>90</sub></th>
+              <th>家门口代偿 <i>ρ</i><sub>local</sub></th>
+              <th>主要特征</th>
             </tr>
           </thead>
           <tbody>
@@ -263,7 +335,7 @@
               <td>−33.8%</td>
               <td>4.5 周</td>
               <td class="tag-good">+8.9%</td>
-              <td>离震中最近，摔得重但家门口顶得住</td>
+              <td>离震中最近，中远距离摔得重，但家门口承接住了</td>
             </tr>
             <tr>
               <td><b>福岛</b>（177 km）</td>
@@ -271,7 +343,7 @@
               <td class="tag-warn">−35.2%（最深）</td>
               <td>4.8 周</td>
               <td class="tag-warn">−3.5%（唯一为负）</td>
-              <td>地震+核事故双重打击，远近一起跌</td>
+              <td>地震叠加核事故，远近两头一起跌</td>
             </tr>
             <tr>
               <td><b>岩手</b>（188 km）</td>
@@ -279,7 +351,7 @@
               <td>−21.1%</td>
               <td>2.8 周</td>
               <td class="tag-good">+10.3%（最强）</td>
-              <td>回血最快，家门口替代最给力</td>
+              <td>恢复最快，家门口替代最明显</td>
             </tr>
             <tr>
               <td><b>千叶</b>（361 km）</td>
@@ -287,7 +359,7 @@
               <td>−8.0%</td>
               <td>1.5 周</td>
               <td class="tag-good">+7.8%</td>
-              <td>远途受轻微影响，顺势在家门口多活动</td>
+              <td>中远距离轻微受扰，顺势转向家门口活动</td>
             </tr>
             <tr>
               <td><b>京都</b>（693 km 对照）</td>
@@ -295,91 +367,103 @@
               <td>−13.0%*</td>
               <td>9.0 周*</td>
               <td>+1.4%</td>
-              <td>几乎不受地震影响（*第 8 周是五一黄金周放假）</td>
+              <td>基本不受地震影响（*第 8 周为五一黄金周假期回落）</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="plain-box highlight">
-        <b>大白话看懂这张图：</b>
         <ul>
-          <li>看左下角（图 c）和右下角（图 d）对照着看：上面一大片绿柱子说明，不管是千叶、岩手还是宫城，只要远处去不了，大家都会往家门口 0–1 公里缩；<b>唯独最下面红成一片的全是福岛</b>——远处跌得最惨，家门口也跟着一起跌（特别是办公 −8.5%、交通 −9.7%）。这说明单次地震可以靠社区扛，但叠加核事故这种复合灾害，连家门口的承接能力也会被打穿。</li>
-          <li>细心的读者会发现京都第 8 周往下掉了一下（导致图 b 里京都恢复周数标在 9 周）——那正好是 2011 年日本<b>五一黄金周假期</b>，平时上班上学出行短暂减少，第 9 周立刻恢复正常，不是受地震影响。</li>
+          <li>对照左下（图 c）和右下（图 d）可以看到：千叶、岩手、宫城在远处受阻时，家门口 0–1 公里几乎全线为正（绿色柱）；唯有排在最底部的福岛出现一片红色，说明远处跌得最惨的同时，家门口也在萎缩（办公 −8.5%、交通 −9.7%）。</li>
+          <li>京都第 8 周出现一次短时下探（因此图 b 中京都的 T<sub>90</sub> 落在第 9 周），对应 2011 年日本五一黄金周假期，平时通勤与上学出行短暂减少，第 9 周即恢复常态，并非地震所致。</li>
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_exact_fig2.png" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig2.png" loading="lazy" alt="对齐 Nature Medicine Fig. 2 的五地区时序、冲击拆解与30组排名图"></a>
-        <p class="fig-cap">点击可查看大图。a：五地区 10–20 km 逐周变化；b：跌落深度 vs 恢复周数；c、d：30 个“地区×功能”组合的家门口代偿与抗跌恢复分并排排名。</p>
+        <a href="./figures/nm_exact_fig2.png?v=20261220-clean" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig2.png?v=20261220-clean" loading="lazy" alt="五地区 10-20 km 时序、冲击拆解与30组排名图"></a>
+        <p class="fig-cap">点击可查看大图。a：五地区 10–20 km 逐周变化；b：最大跌落深度 α 与恢复周数 T；c、d：30 个“地区×场所”组合的家门口代偿与抗跌恢复分并排排名。</p>
       </div>
     </section>
 
-    <section class="card" id="nm-fig3">
-      <h3>图 2（对齐原文 Fig. 3）：六类场所里，哪些最抗跌、哪些最难缓过来？</h3>
+    <section class="card" id="sec-functions">
+      <h3>2. 六类场所对比：民生刚需与交通通勤的分化</h3>
+      <div class="formula-box">
+        <p class="f-title">按场所汇总的计算口径（东北三县：宫城、福岛、岩手）</p>
+        <div class="formula-line">r̄<sub>cat</sub> = (1 / 3) · Σ<sub>reg ∈ {宫城, 福岛, 岩手}</sub> r<sub>reg, cat, 10–20 km</sub></div>
+        <p class="formula-note">说明：每个地区×场所先各自按 12 周缺口算出 r、α、T<sub>90</sub>，图中柱子为五地区均值，彩色点标出五个地区各自的实际数值。</p>
+      </div>
       <div class="plain-box">
-        <b>东北重灾三县（宫城、福岛、岩手）10–20 公里实测规律：</b>
         <ul>
-          <li><b>最稳的是“民生刚需”——教育（<i>r</i> = 0.933）、商业（0.926）、医疗（0.925）：</b>医疗在 3.3 周就回到了平时 9 成以上，大家该看病还得看病，该买生活用品还得买。</li>
-          <li><b>最惨的是“靠交通和通勤的”——交通站点（<i>r</i> = 0.883，要 5.3 周恢复）和办公（<i>r</i> = 0.900，要 4.3 周恢复）：</b>你看第一排宫城的蓝色线（交通）和福岛的蓝/粉线（交通、办公），明显被甩在最下面。说明灾后大家不是不想出门，而是<b>铁路、道路和办公楼没修好，想走也走不了</b>。</li>
+          <li><b>教育（<i>r</i> = 0.933）、商业（0.926）、医疗（0.925）最稳：</b>医疗在 3.3 周就回到平时九成以上，看病和买日用品属于刚需，很难长期压掉。</li>
+          <li><b>交通站点（<i>r</i> = 0.883，5.3 周恢复）和办公（<i>r</i> = 0.900，4.3 周恢复）最慢：</b>宫城的蓝色交通线和福岛的蓝、粉线明显落在最下方，说明灾后恢复慢主要卡在铁路、道路和办公场所的修复进度上。</li>
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_exact_fig3_functions.png" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig3_functions.png" loading="lazy" alt="对齐 Nature Medicine Fig. 3 的六类功能区五地区对比图"></a>
-        <p class="fig-cap">点击可查看大图。上排：五个地区 10–20 km 六类场所 12 周走势；下排：抗跌恢复分 <i>r</i>、最惨跌落深度 <i>α</i>、回到 90% 所需周数 <i>T</i>。</p>
+        <a href="./figures/nm_exact_fig3_functions.png?v=20261220-clean" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig3_functions.png?v=20261220-clean" loading="lazy" alt="六类功能区在五地区的时序、抗跌分、跌落深度与恢复周数对比"></a>
+        <p class="fig-cap">点击可查看大图。上排：五个地区 10–20 km 六类场所 12 周走势；下排：抗跌恢复分 r、最大跌落深度 α、回到 90% 所需周数 T。</p>
       </div>
     </section>
 
-    <section class="card" id="nm-fig4">
-      <h3>图 3（对齐原文 Fig. 4）：不同人群看病差距有多大？——“有退路 vs. 没退路”</h3>
+    <section class="card" id="sec-equity">
+      <h3>3. 不同人群的医疗出行差距：有退路与没退路</h3>
+      <div class="formula-box">
+        <p class="f-title">人群分组与家门口依赖占比</p>
+        <div class="formula-line">Share<sub>0–1 km</sub> = ( Σ<sub>t=1..12</sub> B<sub>t, 0–1 km</sub> ) / ( Σ<sub>b=0..6</sub> Σ<sub>t=1..12</sub> B<sub>t, b</sub> )</div>
+        <p class="formula-note">说明：先按灾前每日最远出行距离中位数 S 的三分位数，把同一地区的人分为短、中、长活动范围三组；Share<sub>0–1 km</sub> 衡量每组人平时看病有多依赖家门口 1 公里以内。</p>
+      </div>
       <div class="plain-box highlight">
-        <b>用最直白的话讲清这个发现：</b>
         <ul>
-          <li><b>地震前，两类人看病习惯完全不同：</b>平时跑得远的人（比如有车、跨区上班的人），家门口 1 公里以内只占他们看病活动的 <b>16.2%</b>；而平时走不远的人（比如老人、没车或行动不便的人），1 公里以内占了高达 <b>38.1%</b>，对家门口医疗的依赖度是前一类人的 <b>2.35 倍</b>。</li>
-          <li><b>地震后，差距立刻拉开了：</b>平时跑得远的人<b>有“退路”</b>——远处大医院去不了，他们可以“退回”家门口 1 公里内就近看病，所以灾后他们在 0–1 公里的医疗活动反而<b>涨了 15.8%</b>（看图 d 宫城的绿线，第 1 周直接冲到 1.71）。</li>
-          <li><b>平时本来就走不远的人“退无可退”：</b>他们灾前就已经被困在 1 公里以内了，没有更近的地方可以退。一旦地震影响了家门口的诊所或道路，他们连家门口的看病都<b>少了 2.8%</b>（福岛第 1 周直接跌到 0.83，所有日常活动平均少了 <b>5.0%</b>），恢复也是三类人里最差的。</li>
+          <li><b>地震前习惯差别很大：</b>平时跑得远的人（如开车、跨区上班人群），家门口 1 公里以内只占他们看病活动的 <b>16.2%</b>；平时走不远的人（常与高龄、无车或行动不便人群重合），1 公里以内占了 <b>38.1%</b>，对家门口医疗的依赖度是前一类人的 <b>2.35 倍</b>。</li>
+          <li><b>平时跑得远的人有退路：</b>远处大医院去不了时，他们可以退回家门口 1 公里内看病，因此灾后前 4 周他们在 0–1 公里的医疗活动反而<b>涨了 15.8%</b>（宫城第 1 周冲到 1.71）。</li>
+          <li><b>平时走不远的人没有退路：</b>他们平时就已经只能在 1 公里以内看病，一旦地震影响家门口的诊所或道路，连家门口的看病都<b>少了 2.8%</b>（福岛第 1 周跌到 0.83，所有场所平均少了 <b>5.0%</b>），整体维持率也最低（0.941，长活动范围组为 0.971）。</li>
         </ul>
       </div>
       <div class="fig-wrap">
         <a href="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" loading="lazy" alt="五地区功能区与医疗人群公平性对比图"></a>
-        <p class="fig-cap">点击可查看大图。重点看下半部分（d–f）：五个地区医疗 0–1 km 三类人群走势、平时家门口依赖度 vs 灾后代偿、以及医疗抗跌分对比。</p>
+        <p class="fig-cap">点击可查看大图。下半部分（d–f）展示五个地区医疗 0–1 km 三类人群走势、平时家门口依赖占比与灾后代偿对比，以及医疗抗跌分对比。</p>
       </div>
     </section>
 
     <!-- PART 2 -->
-    <div class="part-banner ext" id="part2">
-      <h2>第二部分：在 <i>Nature Medicine</i> 基础上，叠加我们独有的“距家距离 × 功能区”</h2>
-      <p><i>Nature Medicine</i> 原文没有“离家多远”这个维度。我们把 7 档距家距离（0–1 km 到 100+ km）放进同一套指标体系里，立刻看出了三个原文看不到的空间规律。</p>
+    <div class="part-banner ext" id="sec-distance">
+      <h2>第二部分：展开全部 7 档距家距离 × 6 类场所</h2>
+      <p>把 0–1 km 到 100+ km 全部 7 档距离放入同一套指标体系，定位受损最深的空间区段与涨跌转折点。</p>
     </div>
 
     <section class="card">
-      <h3>图 4（距家距离 × 六类场所全景）：离家多远最痛？转折点在哪里？</h3>
+      <h3>4. 距家距离衰减、空间转折点与“距离 × 场所”色块矩阵</h3>
+      <div class="formula-box">
+        <p class="f-title">各距离档 d 的抗跌分 r(d) 与前 4 周累计比值 R<sub>W1–4</sub>(d)</p>
+        <div class="formula-line">r(d) = 1 − (1 / 12) · Σ<sub>t=1..12</sub> max(0, 1 − R<sub>t</sub>(d)) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; R<sub>W1–4</sub>(d) = ( Σ<sub>t=1..4</sub> O<sub>t</sub>(d) ) / ( Σ<sub>t=1..4</sub> B<sub>t</sub>(d) )</div>
+        <p class="formula-note">说明：R<sub>W1–4</sub>(d) &gt; 1 代表该距离档在灾后前 4 周比平时更活跃（绿色区）；R<sub>W1–4</sub>(d) &lt; 1 代表低于平时（红色区）；曲线穿过 1.0 的位置即空间转折点。</p>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>离家多远</th>
-              <th>东北三县头 4 周比平时</th>
-              <th>最惨时跌了多少</th>
-              <th>回到 90% 要几周</th>
-              <th>抗跌恢复分 <i>r</i></th>
-              <th>大白话解读</th>
+              <th>距家距离档</th>
+              <th>东北三县前 4 周 <i>R</i><sub>W1–4</sub></th>
+              <th>最大跌落 <i>α</i></th>
+              <th>回到 90% 周数 <i>T</i><sub>90</sub></th>
+              <th>抗跌分 <i>r</i>(<i>d</i>)</th>
+              <th>空间特征</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><b>0–1 km</b></td>
-              <td class="tag-good">105.2%（反涨 +5.2%）</td>
+              <td class="tag-good">105.2%（+5.2%）</td>
               <td>−9.5%</td>
               <td>1.4 周</td>
               <td>0.957</td>
-              <td>家门口兜底区：大家缩回来就近解决</td>
+              <td>家门口兜底区，就近承接日常活动</td>
             </tr>
             <tr>
               <td><b>1–5 km</b></td>
-              <td>98.4%（基本持平）</td>
+              <td>98.4%</td>
               <td>−12.0%</td>
               <td>3.6 周</td>
               <td>0.963</td>
-              <td><b>空间转折点：</b>从“涨”开始变成“跌”</td>
+              <td>空间转折点，由增转降</td>
             </tr>
             <tr>
               <td><b>5–10 km</b></td>
@@ -387,7 +471,7 @@
               <td>−17.2%</td>
               <td>3.5 周</td>
               <td>0.937</td>
-              <td>跨街道出行开始明显受阻</td>
+              <td>跨街道出行明显减少</td>
             </tr>
             <tr>
               <td><b>10–20 km</b></td>
@@ -395,15 +479,15 @@
               <td>−30.0%</td>
               <td>4.1 周</td>
               <td>0.915</td>
-              <td>跨区通勤、跨区看病大幅缩水</td>
+              <td>跨区通勤与就医大幅缩水</td>
             </tr>
             <tr>
               <td><b>20–50 km</b></td>
-              <td class="tag-warn">78.3%（跌得最惨）</td>
+              <td class="tag-warn">78.3%（最低）</td>
               <td class="tag-warn">−43.3%（最深）</td>
               <td class="tag-warn">4.7 周（最慢）</td>
               <td class="tag-warn">0.899（最低）</td>
-              <td><b>全图“最痛区”：</b>中长途交通断了最难去</td>
+              <td>中长途最痛区，交通中断影响最集中</td>
             </tr>
             <tr>
               <td><b>50–100 km</b></td>
@@ -411,56 +495,60 @@
               <td>−38.7%</td>
               <td>3.2 周</td>
               <td>0.950</td>
-              <td>部分长途开始混入避难和返乡流动</td>
+              <td>长途逐步混入返乡与异地流动</td>
             </tr>
             <tr>
               <td><b>100+ km</b></td>
-              <td class="tag-good">140.8%（猛涨 +40.8%）</td>
+              <td class="tag-good">140.8%（+40.8%）</td>
               <td>−7.1%</td>
               <td>0.9 周</td>
               <td>0.989</td>
-              <td><b>外地避难潮：</b>很多人直接撤到百公里外</td>
+              <td>外地避难与跨区域撤离带来的超远距离激增</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="plain-box good">
-        <b>看图 4 的三个直观收获：</b>
         <ul>
-          <li><b>1. 空间呈现明显的“深谷型”规律（看图 a、b）：</b>离家 0–1 公里大多落在绿色区（比平时多），过了 <b>1–5 公里</b>一头扎进红色区，到 <b>20–50 公里</b>跌到谷底，再往外到 <b>100 公里以上</b>又冲回绿色区（异地避难）。而<b>福岛</b>在图 b 里非常扎眼——连 0–1 公里都掉进了红色区。</li>
-          <li><b>2. 一眼锁定薄弱环节（看图 c 热图）：</b>把 12 周压缩成一张“距离 × 场所”色块表，红黄色块全集中在<b>宫城的交通（10–50 km，0.85）</b>和<b>福岛的办公/交通（5–50 km，0.84–0.88）</b>；而京都整张表几乎一片深蓝（0.98–1.00）。</li>
-          <li><b>3. 为什么原来按距离拆开看特别有价值：</b>如果只看“全距离合计”，家门口涨的那一块和 20–50 公里跌的那一块会互相抵消，看起来好像“变化不大”；按距离拆开以后，就能把“家门口代偿”和“中长途瘫痪”两条完全相反的力量看得清清楚楚。</li>
+          <li><b>先涨、再深跌、百公里外再反涨：</b>0–1 公里大多落在绿色区（比平时多），过了 <b>1–5 公里</b>掉入红色区，到 <b>20–50 公里</b>跌到谷底，100 公里以上又因异地避难冲回绿色区。福岛是唯一连 0–1 公里都掉进红色区的地区。</li>
+          <li><b>薄弱环节集中在特定格点：</b>图 c 把 12 周压缩成“7 档距离 × 6 类场所”色块矩阵，红黄色块主要落在<b>宫城的交通（10–50 km，0.85）</b>和<b>福岛的办公/交通（5–50 km，0.84–0.88）</b>；京都整张表接近 1.00。</li>
+          <li>如果只看全距离合计，家门口涨的部分和 20–50 公里跌的部分会互相抵消；按距离拆开才能把“家门口代偿”和“中长途受阻”两股相反的变化分开看清。</li>
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_ext_distance_function.png" target="_blank" rel="noopener"><img src="./figures/nm_ext_distance_function.png" loading="lazy" alt="距家距离与六类功能区联合分析：衰减曲线、临界转折点与色块矩阵"></a>
-        <p class="fig-cap">点击可查看大图。a：抗跌恢复分随离家距离的变化；b：头 4 周“家门口反涨（绿）”变成“远处下跌（红）”的转折点；c：五地区“7档距离 × 6类场所”抗跌分全景热图。</p>
+        <a href="./figures/nm_ext_distance_function.png" target="_blank" rel="noopener"><img src="./figures/nm_ext_distance_function.png" loading="lazy" alt="距家距离与六类功能区联合分析：衰减曲线、转折点与色块矩阵"></a>
+        <p class="fig-cap">点击可查看大图。a：抗跌恢复分随离家距离的变化；b：前 4 周由绿（高于平时）转红（低于平时）的转折点；c：五地区“7 档距离 × 6 类场所”抗跌分矩阵。</p>
       </div>
     </section>
 
     <!-- PART 3 -->
-    <div class="part-banner" id="part3">
-      <h2>第三部分：到底是什么决定了“抗不抗跌”和“家门口能不能顶上”？</h2>
-      <p>把所有可能的影响因素放在一起让电脑打分对比，看看谁才是真正起决定作用的因素。</p>
+    <div class="part-banner" id="sec-drivers">
+      <h2>第三部分：影响因素拆解</h2>
+      <p>把地理距离、灾害强度、场所类型、平时热闹程度与人群流动性放在一起比较，看哪些因素对“抗不抗跌”和“家门口能不能顶上”影响最大。</p>
     </div>
 
     <section class="card">
-      <h3>图 5（原因拆解）：为什么有的地方扛得住、有的地方扛不住？</h3>
+      <h3>5. 影响抗跌恢复分与家门口代偿的关键因素</h3>
+      <div class="formula-box">
+        <p class="f-title">标准化线性对比模型与非线性重要度</p>
+        <div class="formula-line">y* = Σ<sub>k</sub> β<sub>k</sub> · x<sub>k</sub>* + ε &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; （其中 x<sub>k</sub>*, y* 为减均值除标准差后的标准化变量）</div>
+        <div class="formula-line">非线性重要度 ΔR² = R²<sub>原模型</sub> − R²<sub>打乱第 k 个变量后</sub> &nbsp;（5 折交叉验证随机森林）</div>
+        <p class="formula-note">说明：β<sub>k</sub> 为正（绿点）表示该因素越高、结果越好；为负（红点）表示该因素越高、结果越差。右侧 ΔR² 越大，说明这个因素在整体预测里越关键。上排样本 n = 547（线性 R² = 0.26，非线性 R² = 0.68）；下排样本 n = 90（线性 R² = 0.57，非线性 R² = 0.84）。</p>
+      </div>
       <div class="plain-box">
-        <b>大白话结论（直接对应城市防灾规划）：</b>
         <ul>
-          <li><b>决定了“会不会跌得很惨”的（看图 a、b）：</b>排前两位的就是<b>离家多远</b>和<b>离震中多远</b>——越靠近震中、要去的地方离家越远，就越容易断掉。第三位是<b>平时这片地方热不热闹（设施和活动密不密）</b>。</li>
-          <li><b>决定了“家门口 0–1 公里能不能顶上”的（看图 c、d）：</b>完全换了一套主导因素！排第一的是<b>人群平时走得远不远</b>（平时走得远的人有空间退路，容易在家门口补上；平时本来就走不远的人退无可退）；另一条非常关键、而且政府能提前规划的是——<b>家门口 1 公里平时设施越丰富、越方便，地震来了就越能顶上</b>（就像 <i>Nature Medicine</i> 里发现“平时医生越多，疫情来了越扛得住”一样，平时把“15 分钟社区生活圈”建扎实，灾时社区就能真正兜住底）。</li>
+          <li><b>决定“跌多深、稳不稳”（图 a、b）：</b>排前两位的是<b>离家多远</b>（ΔR² = 0.82，β = −0.23）和<b>离震中多远</b>（ΔR² = 0.61，β = +0.38）——离震中越近、目的地离家越远，出行越容易断掉；第三位是<b>平时该区域的活动密度 log B</b>（ΔR² = 0.52）。</li>
+          <li><b>决定“家门口 0–1 公里能不能顶上”（图 c、d）：</b>排第一的是<b>人群平时活动范围</b>——短活动范围人群明显缺乏替代空间（ΔR² = 0.75，β = −0.38），长活动范围人群则容易回缩代偿（β = +0.44）；另一个关键的可规划因素是<b>家门口 1 公里平时的设施与活动密度 log B<sub>near</sub>（β = +0.27，p = 0.003）</b>——社区周边平时越便利、设施越密，灾时就越能兜住底。</li>
         </ul>
       </div>
       <div class="fig-wrap">
         <a href="./figures/fig5_nm_attribution.png" target="_blank" rel="noopener"><img src="./figures/fig5_nm_attribution.png" loading="lazy" alt="抗跌恢复分与家门口代偿能力的影响因素拆解图"></a>
-        <p class="fig-cap">点击可查看大图。左边看每个因素是“帮倒忙（红，往左）”还是“帮大忙（绿，往右）”；右边柱子越长，说明这个因素越重要。</p>
+        <p class="fig-cap">点击可查看大图。左列：各因素的影响方向与幅度（红负绿正，横线为 95% 置信区间）；右列：各因素的综合重要度排序。</p>
       </div>
     </section>
 
     <footer>
-      <p>本报告基于五地区公开聚合结果生成，不含个人轨迹与隐私信息。图中场所分类来自 OpenStreetMap 网格功能背景，反映日常活动可达性，不等同于 2011 年实际医院就诊量或商店营业额。</p>
+      <p>本报告基于五地区公开聚合数据生成，不含个人轨迹与隐私信息。场所分类来自 OpenStreetMap 网格功能背景，反映日常活动可达性，不等同于 2011 年实际就诊量或营业额。</p>
       <p><a href="./index.html">← 返回五地区交互式数据总览页</a></p>
     </footer>
   </main>
