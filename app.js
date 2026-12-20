@@ -5,12 +5,12 @@ const selected=()=>cells.find(c=>c.week===Number(E('week').value)&&c.bin===Numbe
 const title=(kind)=>catalog[kind][E(kind==='regions'?'region':kind==='categories'?'category':'group').value];
 let publishedData;
 async function get(url){
- if(url==='/api/catalog'){const r=await fetch('./catalog.json?v=20261220-cross1');if(!r.ok)throw Error('暂时无法读取目录。');return r.json();}
- if(!publishedData){const r=await fetch('./display-data.json?v=20261220-cross1');if(!r.ok)throw Error('暂时无法读取结果，请稍后重试。');publishedData=await r.json();}
+ if(url==='/api/catalog'){const r=await fetch('./catalog.json?v=20261220-linked1');if(!r.ok)throw Error('暂时无法读取目录。');return r.json();}
+ if(!publishedData){const r=await fetch('./display-data.json?v=20261220-linked1');if(!r.ok)throw Error('暂时无法读取结果，请稍后重试。');publishedData=await r.json();}
  const q=new URLSearchParams(url.split('?')[1]);const v=publishedData.find(r=>r.region===q.get('region')&&r.category===q.get('category')&&r.group===q.get('group'));
  if(!v)throw Error('没有找到该条件的结果。');return {cells:v.cells};
 }
-async function load(){const id=++requestId;E('status').textContent='正在加载所选结果…';try{const query=new URLSearchParams({region:E('region').value,category:E('category').value,group:E('group').value});const d=await get('/api/view?'+query);if(id!==requestId)return;cells=d.cells;render();E('status').textContent='已加载 · 每个条件对应12个独立周，未提供可用结果的组合显示为灰色。';}catch(e){if(id===requestId){cells=[];for(const k of ['cross-before','cross-after','cross-ratio','cross-context','cross-legend','cross-reading','cross-weekly'])E(k).innerHTML='';for(const id of ['ob-before','ob-after','ob-ratio'])E(id).innerHTML='';for(const id of ['ob-context','ob-reading'])E(id).textContent='—';for(const k of ['post-relative','ratio-value','before-after-reading'])E(k).textContent='—';E('before-after-chart').innerHTML='';for(const x of ['index','interval','change','support','selection','dates'])E(x).textContent='—';for(const x of ['distance-chart','time-chart','heatmap','table'])E(x).innerHTML='';E('status').textContent=e.message;}}}
+async function load(){const id=++requestId;E('status').textContent='正在加载所选结果…';try{const query=new URLSearchParams({region:E('region').value,category:E('category').value,group:E('group').value});const d=await get('/api/view?'+query);if(id!==requestId)return;cells=d.cells;render();E('status').textContent='已加载 · 每个条件对应12个独立周，未提供可用结果的组合显示为灰色。';}catch(e){if(id===requestId){cells=[];for(const k of ['cross-before','cross-after','cross-ratio','cross-context','cross-legend','cross-reading','cross-weekly','insight-context','linked-findings'])E(k).innerHTML='';for(const id of ['ob-before','ob-after','ob-ratio'])E(id).innerHTML='';for(const id of ['ob-context','ob-reading'])E(id).textContent='—';for(const k of ['post-relative','ratio-value','before-after-reading'])E(k).textContent='—';E('before-after-chart').innerHTML='';for(const x of ['index','interval','change','support','selection','dates'])E(x).textContent='—';for(const x of ['distance-chart','time-chart','heatmap','table'])E(x).innerHTML='';E('status').textContent=e.message;}}}
 function svgLine(rows,labels,selectedIndex){const W=1060,H=310,L=65,R=26,T=42,B=55;const valid=rows.filter(r=>r&&r.supported&&Number.isFinite(r.index));const top=Math.max(120,...valid.map(r=>Math.max(r.index,r.high||0)));const ymax=Math.ceil(top/20)*20;const xx=i=>L+i*(W-L-R)/Math.max(1,rows.length-1),yy=v=>H-B-v*(H-T-B)/ymax;let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><title>Resilience 指数，灾前参考为100；离散观测值</title><text x="${L}" y="19" font-size="13" font-weight="600" fill="#193d46">纵轴：Resilience 指数（灾前参考 = 100）</text>`;
  for(let i=0;i<=4;i++){const v=ymax*i/4,y=yy(v);s+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e8eff0"/><text x="${L-12}" y="${y+4}" text-anchor="end" font-size="12" fill="#687f86">${fmt(v,0)}</text>`;}
  s+=`<line x1="${L}" y1="${yy(100)}" x2="${W-R}" y2="${yy(100)}" stroke="#a88467" stroke-dasharray="5 5"/><text x="${W-R}" y="${yy(100)-7}" text-anchor="end" font-size="11" fill="#9c795e">灾前参考 100</text>`;
@@ -44,11 +44,23 @@ function crossPlot(series,key,label,max){
  series.forEach((rows,j)=>rows.forEach((c,i)=>{if(!c.supported)return;const v=value(c);if(i&&rows[i-1].supported)s+=`<line x1="${xx(i-1)}" y1="${yy(value(rows[i-1]))}" x2="${xx(i)}" y2="${yy(v)}" stroke="${crossColors[j]}" stroke-width="2"/>`;s+=`<circle cx="${xx(i)}" cy="${yy(v)}" r="3.5" fill="${crossColors[j]}"><title>${crossNames[j]} / ${catalog.bins[i]} km: ${fmt(v,4)}</title></circle>`;}));return s+`<text x="220" y="304" text-anchor="middle" font-size="11">距家距离 / Distance (km)</text></svg>`;
 }
 function weeklyReading(w){const series=crossRows(w);return '<h3>第'+w+'周 / Week '+w+'</h3>'+series.map((rows,i)=>{const valid=rows.filter(c=>c.supported);if(!valid.length)return '<p>'+crossNames[i]+'：支持不足。</p>';const low=valid.reduce((a,b)=>a.after/a.before<b.after/b.before?a:b),v=low.after/low.before;const focus=rows[Number(E('bin').value)];return '<p><b>'+crossNames[i]+'</b>：本周最低R在'+catalog.bins[low.bin]+' km，为'+fmt(v,3)+'（参考的'+fmt(v*100,1)+'%）；'+(focus.supported?'所选'+catalog.bins[focus.bin]+' km：B='+fmt(focus.before,2)+'，O='+fmt(focus.after,2)+'，R='+fmt(focus.after/focus.before,4)+'。':'所选距离档支持不足。')+'</p>';}).join('');}
+
+function renderLinkedInsights(w,series){
+ const b=Number(E('bin').value),previous=w>1?crossRows(w-1):null;
+ E('insight-context').textContent=title('categories')+' · '+title('groups')+' · 第'+w+'周 / Week '+w+' · '+catalog.bins[b]+' km';
+ E('linked-findings').innerHTML=series.map((rows,i)=>{const c=rows[b];if(!c.supported)return '<article><h3>'+crossNames[i]+'</h3><p>当前距离档支持不足。</p></article>';
+ const r=c.after/c.before,delta=(r-1)*100;let text='<article><h3>'+crossNames[i]+'</h3><p><b>B='+fmt(c.before,2)+' → O='+fmt(c.after,2)+' → R='+fmt(r,4)+'</b>。访问指标为该地区对应灾前参考的'+fmt(r*100,2)+'%，相对'+(delta<0?'减少':'增加')+fmt(Math.abs(delta),2)+'%。</p>';
+ const valid=rows.filter(v=>v.supported),low=valid.reduce((a,b)=>a.index<b.index?a:b);text+='<p>距离剖面：本周最低指数在'+catalog.bins[low.bin]+' km，为'+fmt(low.index,2)+'；所选距离档为'+fmt(c.index,2)+'。</p>';
+ if(previous){const prev=previous[i][b];text+=prev.supported?'<p>与第'+(w-1)+'周相比：同一距离档指数从'+fmt(prev.index,2)+'变为'+fmt(c.index,2)+'，变化'+(c.index>=prev.index?'+':'')+fmt(c.index-prev.index,2)+'个指数点。</p>':'<p>上一周该距离档支持不足，本周仅与灾前参考比较。</p>';}
+ else text+='<p>当前是第1周，以灾前匹配参考作为起始对照。</p>';
+ text+='<p class="insight">观察重点：'+(r<1?'检查该距离档的访问缺口，并在后续周追踪是否缩小；结合交通与服务状态核查原因。':'检查访问增加集中在哪些地点与时段，并结合服务供给了解相应需求。')+'</p></article>';return text;}).join('');
+}
+
 function renderCross(){if(!publishedData)return;const w=Number(E('compare-week').value)||1,series=crossRows(w),valid=series.flat().filter(c=>c.supported),max=Math.max(1,...valid.map(c=>Math.max(c.before,c.after)))*1.1,rm=Math.max(1.1,...valid.map(c=>c.after/c.before))*1.1;
  E('cross-context').textContent=title('categories')+' · '+title('groups')+' · 第'+w+'周 / Week '+w;
  E('cross-legend').innerHTML=crossNames.map((n,i)=>`<span style="background:${crossColors[i]}"></span>${n}`).join('');
  for(const [id,key,label,m] of [['cross-before','before','① 灾前参考 B',max],['cross-after','after','② 灾后访问 O',max],['cross-ratio','ratio','③ Resilience R',rm]])E(id).innerHTML=crossPlot(series,key,label,m);
- E('cross-reading').innerHTML=weeklyReading(w);E('cross-weekly').innerHTML=Array.from({length:12},(_,i)=>weeklyReading(i+1)).join('');
+ renderLinkedInsights(w,series);E('cross-reading').innerHTML=weeklyReading(w);E('cross-weekly').innerHTML=Array.from({length:12},(_,i)=>weeklyReading(i+1)).join('');
 }
 
 function heatColor(v){const a=v<100?[217,149,110]:[81,157,176],b=[243,244,240],t=Math.min(1,Math.abs(v-100)/70);return `rgb(${b.map((x,i)=>Math.round(x+(a[i]-x)*t)).join(',')})`;}
