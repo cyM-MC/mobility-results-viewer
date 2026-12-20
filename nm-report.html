@@ -290,41 +290,41 @@
     <!-- METRICS & FORMULAS -->
     <section class="card" id="metrics">
       <h3>核心指标定义与计算公式</h3>
-      <p>每周先按相同星期几和共同有记录的小时，算出灾后访问累计量 <i>O<sub>t</sub></i> 与灾前参考累计量 <i>B<sub>t</sub></i>，得到第 <i>t</i> 周的维持率 <i>R<sub>t</sub></i>（<i>t</i> = 1, 2, …, 12）。在此基础上计算 4 个汇总指标：</p>
+      <p>每周先按相同星期几和共同有记录的小时，算出灾后访问累计量 <i>O<sub>t</sub></i> 与灾前参考累计量 <i>B<sub>t</sub></i>，得到第 <i>t</i> 周的维持率 <i>R<sub>t</sub></i>（<i>t</i> = 1, 2, …, 12）。在此基础上计算 4 个核心指标：</p>
       <div class="formula-box">
-        <p class="f-title">1. 每周维持率 R<sub>t</sub> 与 12 周抗跌恢复分 r（取值 0 到 1）</p>
+        <p class="f-title">1. 周维持率 R<sub>t</sub> 与 韧性（Resilience，r ∈ [0, 1]）</p>
         <div class="formula-line">R<sub>t</sub> = O<sub>t</sub> / B<sub>t</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = 1 − (1 / 12) · Σ<sub>t=1..12</sub> max(0, 1 − R<sub>t</sub>)</div>
-        <p class="formula-note">说明：r 只累计低于平时（R<sub>t</sub> &lt; 1）的缺口，高于 1 的周记为 0 损失，避免后期反弹把前期的受损抵消掉。r 越接近 1，说明整体越稳。</p>
+        <p class="formula-note">说明：韧性 r 只累计低于平时（R<sub>t</sub> &lt; 1）的受损缺口，高于 1 的周记为 0 损失，避免后期反弹把前期的受损抵消掉。r 越接近 1，说明整体越稳。</p>
       </div>
       <div class="formula-box">
-        <p class="f-title">2. 最大跌落深度 α 与 恢复至 90% 所需周数 T<sub>90</sub></p>
+        <p class="f-title">2. 扰动幅度（Disruption amplitude，α）与 扰动持续时长（Disruption duration，T<sub>90</sub>）</p>
         <div class="formula-line">α = max(0, 1 − min<sub>t</sub> R<sub>t</sub>) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; T<sub>90</sub> = min{ t ≥ t<sub>min</sub> | R<sub>t</sub> ≥ 0.90 }</div>
-        <p class="formula-note">说明：α 表示最差那一周比平时少了多少比例；T<sub>90</sub> 表示从跌到谷底（第 t<sub>min</sub> 周）起，重新回到平时 90% 水平所需的周数（若从未跌破 90%，记为 0 周）。</p>
+        <p class="formula-note">说明：扰动幅度 α 表示最差那一周比平时少了多少比例；扰动持续时长 T<sub>90</sub> 表示从跌到谷底（第 t<sub>min</sub> 周）起，重新回到平时 90% 水平所需的周数（若从未跌破 90%，记为 0 周）。</p>
       </div>
       <div class="formula-box">
-        <p class="f-title">3. 家门口代偿 ρ<sub>local</sub>（灾后前 4 周，0–1 km）</p>
+        <p class="f-title">3. 空间适应性（Spatial adaptability，ρ<sub>local</sub>，灾后前 4 周，0–1 km）</p>
         <div class="formula-line">ρ<sub>local</sub> = ( Σ<sub>t=1..4</sub> O<sub>t, 0–1 km</sub> ) / ( Σ<sub>t=1..4</sub> B<sub>t, 0–1 km</sub> ) − 1</div>
-        <p class="formula-note">说明：正值表示灾后前 4 周家门口 1 公里内的活动比平时多（就近顶上）；负值表示连家门口的活动也比平时少。</p>
+        <p class="formula-note">说明：正值表示灾后前 4 周家门口 1 公里内的活动比平时多（就近顶上、吸收冲击）；负值表示连家门口的活动也比平时少。</p>
       </div>
     </section>
 
     <!-- PART 1 -->
     <div class="part-banner" id="sec-regions">
       <h2>第一部分：五地区、六类场所与三类人群的核心结果</h2>
-      <p>中远距离严格固定在单一距离档 <b>10–20 公里</b>（不跨距离档合并，与页面原有单档口径一致），家门口代偿固定看 <b>0–1 公里</b>。</p>
+      <p>中远距离严格固定在单一距离档 <b>10–20 公里</b>（不跨距离档合并，与页面原有单档口径一致），空间适应性固定看 <b>0–1 公里</b>。</p>
     </div>
 
     <section class="card">
-      <h3>1. 五地区对比：跌落深度、恢复速度与家门口代偿</h3>
+      <h3>1. 五地区对比：韧性、扰动幅度、持续时长与空间适应性</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>地区（距震中）</th>
-              <th>抗跌恢复分 <i>r</i></th>
-              <th>最大跌落 <i>α</i></th>
-              <th>回到 90% 周数 <i>T</i><sub>90</sub></th>
-              <th>家门口代偿 <i>ρ</i><sub>local</sub></th>
+              <th>韧性 <i>r</i></th>
+              <th>扰动幅度 <i>α</i></th>
+              <th>扰动持续时长 <i>T</i><sub>90</sub></th>
+              <th>空间适应性 <i>ρ</i><sub>local</sub></th>
               <th>主要特征</th>
             </tr>
           </thead>
@@ -379,8 +379,8 @@
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_exact_fig2.png?v=20261220-clean" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig2.png?v=20261220-clean" loading="lazy" alt="五地区 10-20 km 时序、冲击拆解与30组排名图"></a>
-        <p class="fig-cap">点击可查看大图。a：五地区 10–20 km 逐周变化；b：最大跌落深度 α 与恢复周数 T；c、d：30 个“地区×场所”组合的家门口代偿与抗跌恢复分并排排名。</p>
+        <a href="./figures/nm_exact_fig2.png?v=20261220-terms" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig2.png?v=20261220-terms" loading="lazy" alt="五地区 10-20 km 时序、扰动参数与30组排名图"></a>
+        <p class="fig-cap">点击可查看大图。a：五地区 10–20 km 逐周变化；b：扰动幅度 α 与扰动持续时长 T<sub>90</sub>；c、d：30 个“地区×场所”组合的空间适应性 ρ<sub>local</sub> 与韧性 r 并排排名。</p>
       </div>
     </section>
 
@@ -398,8 +398,8 @@
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_exact_fig3_functions.png?v=20261220-clean" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig3_functions.png?v=20261220-clean" loading="lazy" alt="六类功能区在五地区的时序、抗跌分、跌落深度与恢复周数对比"></a>
-        <p class="fig-cap">点击可查看大图。上排：五个地区 10–20 km 六类场所 12 周走势；下排：抗跌恢复分 r、最大跌落深度 α、回到 90% 所需周数 T。</p>
+        <a href="./figures/nm_exact_fig3_functions.png?v=20261220-terms" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig3_functions.png?v=20261220-terms" loading="lazy" alt="六类功能区在五地区的时序、韧性、扰动幅度与扰动持续时长对比"></a>
+        <p class="fig-cap">点击可查看大图。上排：五个地区 10–20 km 六类场所 12 周走势；下排：韧性 r、扰动幅度 α、扰动持续时长 T<sub>90</sub>。</p>
       </div>
     </section>
 
@@ -419,7 +419,7 @@
       </div>
       <div class="fig-wrap">
         <a href="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" loading="lazy" alt="五地区功能区与医疗人群公平性对比图"></a>
-        <p class="fig-cap">点击可查看大图。下半部分（d–f）展示五个地区医疗 0–1 km 三类人群走势、平时家门口依赖占比与灾后代偿对比，以及医疗抗跌分对比。</p>
+        <p class="fig-cap">点击可查看大图。下半部分（d–f）展示五个地区医疗 0–1 km 三类人群走势、灾前家门口依赖占比与空间适应性 ρ<sub>local</sub> 对比，以及医疗韧性 r 对比。</p>
       </div>
     </section>
 
@@ -432,7 +432,7 @@
     <section class="card">
       <h3>4. 距家距离衰减、空间转折点与“距离 × 场所”色块矩阵</h3>
       <div class="formula-box">
-        <p class="f-title">各距离档 d 的抗跌分 r(d) 与前 4 周累计比值 R<sub>W1–4</sub>(d)</p>
+        <p class="f-title">各距离档 d 的韧性 r(d) 与前 4 周累计比值 R<sub>W1–4</sub>(d)</p>
         <div class="formula-line">r(d) = 1 − (1 / 12) · Σ<sub>t=1..12</sub> max(0, 1 − R<sub>t</sub>(d)) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; R<sub>W1–4</sub>(d) = ( Σ<sub>t=1..4</sub> O<sub>t</sub>(d) ) / ( Σ<sub>t=1..4</sub> B<sub>t</sub>(d) )</div>
         <p class="formula-note">说明：R<sub>W1–4</sub>(d) &gt; 1 代表该距离档在灾后前 4 周比平时更活跃（绿色区）；R<sub>W1–4</sub>(d) &lt; 1 代表低于平时（红色区）；曲线穿过 1.0 的位置即空间转折点。</p>
       </div>
@@ -442,9 +442,9 @@
             <tr>
               <th>距家距离档</th>
               <th>东北三县前 4 周 <i>R</i><sub>W1–4</sub></th>
-              <th>最大跌落 <i>α</i></th>
-              <th>回到 90% 周数 <i>T</i><sub>90</sub></th>
-              <th>抗跌分 <i>r</i>(<i>d</i>)</th>
+              <th>扰动幅度 <i>α</i></th>
+              <th>扰动持续时长 <i>T</i><sub>90</sub></th>
+              <th>韧性 <i>r</i>(<i>d</i>)</th>
               <th>空间特征</th>
             </tr>
           </thead>
@@ -512,23 +512,23 @@
         <ul>
           <li><b>先涨、再深跌、百公里外再反涨：</b>0–1 公里大多落在绿色区（比平时多），过了 <b>1–5 公里</b>掉入红色区，到 <b>20–50 公里</b>跌到谷底，100 公里以上又因异地避难冲回绿色区。福岛是唯一连 0–1 公里都掉进红色区的地区。</li>
           <li><b>薄弱环节集中在特定格点：</b>图 c 把 12 周压缩成“7 档距离 × 6 类场所”色块矩阵，红黄色块主要落在<b>宫城的交通（10–50 km，0.85）</b>和<b>福岛的办公/交通（5–50 km，0.84–0.88）</b>；京都整张表接近 1.00。</li>
-          <li>如果只看全距离合计，家门口涨的部分和 20–50 公里跌的部分会互相抵消；按距离拆开才能把“家门口代偿”和“中长途受阻”两股相反的变化分开看清。</li>
+          <li>如果只看全距离合计，家门口涨的部分和 20–50 公里跌的部分会互相抵消；按距离拆开才能把“近距离空间适应”和“中长途受阻”两股相反的变化分开看清。</li>
         </ul>
       </div>
       <div class="fig-wrap">
         <a href="./figures/nm_ext_distance_function.png" target="_blank" rel="noopener"><img src="./figures/nm_ext_distance_function.png" loading="lazy" alt="距家距离与六类功能区联合分析：衰减曲线、转折点与色块矩阵"></a>
-        <p class="fig-cap">点击可查看大图。a：抗跌恢复分随离家距离的变化；b：前 4 周由绿（高于平时）转红（低于平时）的转折点；c：五地区“7 档距离 × 6 类场所”抗跌分矩阵。</p>
+        <p class="fig-cap">点击可查看大图。a：韧性 r(d) 随距家距离的变化；b：前 4 周由绿（高于平时）转红（低于平时）的转折点；c：五地区“7 档距离 × 6 类场所”韧性矩阵。</p>
       </div>
     </section>
 
     <!-- PART 3 -->
     <div class="part-banner" id="sec-drivers">
       <h2>第三部分：影响因素拆解</h2>
-      <p>把地理距离、灾害强度、场所类型、平时热闹程度与人群流动性放在一起比较，看哪些因素对“抗不抗跌”和“家门口能不能顶上”影响最大。</p>
+      <p>把地理距离、灾害强度、场所类型、平时活动密度与人群流动性放在一起比较，看哪些因素对韧性 r 和空间适应性 ρ<sub>local</sub> 影响最大。</p>
     </div>
 
     <section class="card">
-      <h3>5. 影响抗跌恢复分与家门口代偿的关键因素</h3>
+      <h3>5. 影响韧性（r）与空间适应性（ρ<sub>local</sub>）的关键因素</h3>
       <div class="formula-box">
         <p class="f-title">标准化线性对比模型与非线性重要度</p>
         <div class="formula-line">y* = Σ<sub>k</sub> β<sub>k</sub> · x<sub>k</sub>* + ε &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; （其中 x<sub>k</sub>*, y* 为减均值除标准差后的标准化变量）</div>
@@ -542,7 +542,7 @@
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/fig5_nm_attribution.png" target="_blank" rel="noopener"><img src="./figures/fig5_nm_attribution.png" loading="lazy" alt="抗跌恢复分与家门口代偿能力的影响因素拆解图"></a>
+        <a href="./figures/fig5_nm_attribution.png" target="_blank" rel="noopener"><img src="./figures/fig5_nm_attribution.png" loading="lazy" alt="韧性与空间适应性的影响因素拆解图"></a>
         <p class="fig-cap">点击可查看大图。左列：各因素的影响方向与幅度（红负绿正，横线为 95% 置信区间）；右列：各因素的综合重要度排序。</p>
       </div>
     </section>
