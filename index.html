@@ -302,7 +302,7 @@
     <!-- PART I: CONCRETE RESILIENCE INDEX FRAMEWORK & RESULTS FIRST -->
     <!-- ================================================================= -->
     <div class="part-banner" id="resilience-results">
-      <h2>第一部分：四维移动韧性（Resilience Index）测量底座与具体结果</h2>
+      <h2>第一部分：四维移动韧性（Resilience Index）测量框架与具体结果</h2>
       <p>基于同一套四维韧性指标，定量测算五府县、六类 OpenStreetMap（OSM）功能背景网格及三类活动范围人群在灾后 12 周的恢复表现。</p>
     </div>
 
@@ -641,18 +641,18 @@
     <!-- ================================================================= -->
     <div class="part-banner supp" id="supplement">
       <h2>第四部分：补充材料（Supplementary Materials）</h2>
-      <p>其余检查与背景参照按顺序放在这里：7 档距离全貌与影响因素（S1）→ 统计检验、断电回放与标签检查（S2）→ 连续曲面参考（S3）→ 美国两次飓风背景对照（S4）。</p>
+      <p>补充检验与外部背景按顺序排列：7 档距离分布与影响因素（S1）→ 统计推断、通信中断模拟与敏感性检验（S2）→ 连续距离–时间曲面参考（S3）→ 美国两次飓风背景对照（S4）。</p>
     </div>
 
     <!-- S1 -->
     <section class="card" id="supp-s1">
-      <h3>S1. 从家门口到 100+ km 的 7 档距离全貌、影响因素与脱敏个人案例</h3>
+      <h3>S1. 0–1 km 至 100+ km 的 7 档距离分布、影响因素与脱敏个体案例</h3>
       <div class="plain-box">
-        <p style="margin:0;">把距离拉满到全部 7 档（0–1 km 到 100+ km）后，整体呈“近距增长 → 1–5 km 转折 → 20–50 km 谷底（跌幅达 43.3%）”的规律；100+ km 扣掉灾前 4 周普通窗口后，只有福岛呈正净增（+4.9 pp）。层级交叉验证（附图 S3B）说明：因为只有 5 个府县，跨府县留一（LORO）外推 <i>R</i>² 会明显掉下来（0.12 / −0.54），而按功能类留一（LOCO）仍稳健（0.64 / 0.83），所以归因只用来看府县内部结构变量。</p>
+        <p style="margin:0;">扩展至全部 7 个距离段（0–1 km 至 100+ km）后，整体呈“近距增长 → 1–5 km 转折 → 20–50 km 谷底（跌幅达 43.3%）”的分布；100+ km 扣除灾前 4 周普通窗口后，仅福岛呈正净增（+4.9 pp）。层级交叉验证（附图 S3B）表明：由于仅含 5 个府县，跨府县留一（LORO）外推 <i>R</i>² 明显下降（0.12 / −0.54），而按功能类留一（LOCO）保持稳健（0.64 / 0.83），因此归因分析仅用于解释府县内部的结构变量。</p>
       </div>
       <div class="fig-wrap">
         <a href="./figures/fig5_nm_attribution.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig5_nm_attribution.png?v=20261220-5reg" loading="lazy" alt="7档距家距离梯度与府县内部结构归因"></a>
-        <p class="fig-cap">附图 S1：五府县 7 档距家距离维持率热图与距离曲线（上）及特征重要性与府县内部结构关联参考（下；层级 CV 审计见附图 S3B）。</p>
+        <p class="fig-cap">附图 S1：五府县 7 档距家距离维持率热图与距离曲线（上）及特征重要性与府县内部结构关联参考（下；层级交叉验证结果见附图 S3B）。</p>
       </div>
       <div class="fig-wrap">
         <a href="./figures/fig9_daily_life_cases.png?v=20261220-ind1" target="_blank" rel="noopener"><img src="./figures/fig9_daily_life_cases.png?v=20261220-ind1" loading="lazy" alt="四类脱敏居民灾前与灾后第1、4、12周相对空间轨迹与功能背景时间轴"></a>
@@ -662,15 +662,15 @@
 
     <!-- S2 -->
     <section class="card" id="supp-s2">
-      <h3>S2. 稳健性检查：统计推断、手机断电回放、内陆/纯网格与旧分类对照</h3>
+      <h3>S2. 稳健性检验：统计推断、通信中断模拟、内陆/纯网格与旧分类对照</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>审计模块</th>
-              <th>怎么测的（样本与方法）</th>
-              <th>关键数字</th>
-              <th>一句话结论与边界</th>
+              <th>检验项目</th>
+              <th>样本与方法</th>
+              <th>主要结果</th>
+              <th>结论与边界</th>
             </tr>
           </thead>
           <tbody>
@@ -684,29 +684,29 @@
               <td><b>S2B. 个人层四象限普通窗口</b></td>
               <td>五府县 <i>n</i> = 5,000 同一批用户对比真实灾后（W1–4）与对称 4 周普通窗口（[-31,-4] vs [-59,-32]），<i>B</i> = 500</td>
               <td>平时“远降近升”约 <b>6.5%–7.8%</b>；灾后净超额达岩手 <b>+15.4 pp</b>、宫城 <b>+12.9 pp</b>、福岛 <b>+10.6 pp</b>、千叶 <b>+7.2 pp</b>（均 <i>p</i> &lt; 0.001），京都 <b>+0.5 pp</b>（<i>p</i> = 0.664）</td>
-              <td class="tag-good">个人近距调整明显超出平时随机波动；100+ km 仅福岛净增 +4.9 pp</td>
+              <td class="tag-good">个体近距调整明显超出平时随机波动；100+ km 仅福岛净增 +4.9 pp</td>
             </tr>
             <tr>
-              <td><b>S2C. 时空集聚型断电回放</b></td>
-              <td>五府县 <i>n</i> = 5,000 配对回放：随机丢点、连续时段块断电、空间集聚断电（&gt;5 km 丢点权重 3×）</td>
-              <td>第 1 周 10–20 km 实测跌幅（宫城 49.2%、福岛 50.6%、岩手 41.8%）全部高于连续时段块（37.4%、43.4%、32.3%）和空间集聚回放（32.5%、42.8%、31.4%）；三种断电模型对 0–1 km 都是负偏（0.82–0.90）</td>
-              <td class="tag-good">断电丢点能解释一部分中远距跌幅，但解释不了全部缺口，更不可能造出正向近距增长</td>
+              <td><b>S2C. 时空集聚型通信中断模拟</b></td>
+              <td>五府县 <i>n</i> = 5,000 配对回放：随机缺失、连续时段块中断、空间集聚中断（&gt;5 km 缺失权重 3×）</td>
+              <td>第 1 周 10–20 km 实测跌幅（宫城 49.2%、福岛 50.6%、岩手 41.8%）全部高于连续时段块（37.4%、43.4%、32.3%）和空间集聚模拟（32.5%、42.8%、31.4%）；三种中断模型对 0–1 km 均为负偏（0.82–0.90）</td>
+              <td class="tag-good">通信中断可解释部分中远距跌幅，但无法解释全部缺口，也不可能产生正向近距增长</td>
             </tr>
             <tr>
               <td><b>S2D. 空间范围与功能标签敏感性</b></td>
               <td>东北三县 <i>n</i> = 4,500 拆分距海岸 &gt;10 km 内陆子样本（占比 59%–89%）并检验互斥纯功能 500 m 网格</td>
-              <td>只看内陆或只看纯功能网格（纯教育 0.956、纯医疗 0.942 vs 纯交通 0.890），功能分化依然成立；2011 灾前轨迹核验活跃网格占 83.0%–91.6%</td>
-              <td class="tag-good">不是沿海海啸区主导，也不是 500 m 多功能混叠造成的（但仍不等同于 2011 官方名录核验）</td>
+              <td>仅保留内陆样本或纯功能网格（纯教育 0.956、纯医疗 0.942 vs 纯交通 0.890），功能分化依然成立；2011 灾前轨迹核验活跃网格占 83.0%–91.6%</td>
+              <td class="tag-good">并非由沿海海啸区主导，也非 500 m 多功能混叠造成（但仍不等同于 2011 官方设施名录核验）</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" loading="lazy" alt="方法学审计四联图：指标敏感性、层级CV、个体伪事件与时空集聚型断电回放"></a>
-        <p class="fig-cap">附图 S3：A 截断韧性 <i>r</i> 与累计比 <i>R</i><sub>cum</sub> 一致性；B 随机 5 折、LOCO、LORO 与府县 FE OLS 对照；C 个体层“远降近升”真实灾后 vs 4 周普通窗口；D 第 1 周 10–20 km 实测跌幅与三种断电缺失回放对照。</p>
+        <a href="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" loading="lazy" alt="方法学稳健性检验四联图：指标敏感性、层级CV、个体普通窗口与时空集聚型通信中断模拟"></a>
+        <p class="fig-cap">附图 S3：A 截断韧性 <i>r</i> 与累计比 <i>R</i><sub>cum</sub> 一致性；B 随机 5 折、LOCO、LORO 与府县 FE OLS 对照；C 个体层“远降近升”真实灾后 vs 4 周普通窗口；D 第 1 周 10–20 km 实测跌幅与三种通信中断模拟对照。</p>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/fig10_robustness_validation.png?v=20261221-val1" target="_blank" rel="noopener"><img src="./figures/fig10_robustness_validation.png?v=20261221-val1" loading="lazy" alt="聚类Bootstrap森林图、断电半径回放、内陆与纯网格敏感性及住宅周边密度分布"></a>
+        <a href="./figures/fig10_robustness_validation.png?v=20261221-val1" target="_blank" rel="noopener"><img src="./figures/fig10_robustness_validation.png?v=20261221-val1" loading="lazy" alt="聚类Bootstrap森林图、中断半径回放、内陆与纯网格敏感性及住宅周边密度分布"></a>
         <p class="fig-cap">附图 S4：A 全队列聚类 Bootstrap 95% 区间；B 配对降采样回放活动半径对照；C 距海岸 &gt;10 km 内陆与互斥纯功能网格敏感性；D 东北三县三类活动范围人群住宅 2 km 功能网格密度分布。</p>
       </div>
       <div class="fig-wrap">
@@ -719,7 +719,7 @@
     <section class="card" id="supp-s3">
       <h3>S3. 连续距离–时间曲面聚合结果（补充参考）</h3>
       <div class="plain-box">
-        <p style="margin:0;">把分档距离和每周曲线平滑成连续曲面，只作为直观参考，不当主文核心结论。按最小观测距离 0.5 km 规范处理左删失边界（不做越界外推）后，宫城与岩手的涨跌转折半径落在约 1–3 km，而福岛在 3/6 类功能背景中低于最小观测距离 0.5 km（全距离偏低）。</p>
+        <p style="margin:0;">将分档距离与周度曲线平滑为连续曲面，仅作为直观参考，不作为主文核心结论。按最小观测距离 0.5 km 规范处理左删失边界（不做越界外推）后，宫城与岩手的涨跌转折半径落在约 1–3 km，而福岛在 3/6 类功能背景中低于最小观测距离 0.5 km（全距离偏低）。</p>
       </div>
       <div class="fig-wrap">
         <a href="./figures/fig6_continuous_surfaces.png?v=20261220-cont1" target="_blank" rel="noopener"><img src="./figures/fig6_continuous_surfaces.png?v=20261220-cont1" loading="lazy" alt="五府县连续距离-时间恢复曲面可视化"></a>
@@ -729,9 +729,9 @@
 
     <!-- S4 -->
     <section class="card" id="supp-s4">
-      <h3>S4. 美国两次飓风背景对照：大方向像不像（补充背景）</h3>
+      <h3>S4. 美国两次飓风补充背景对照</h3>
       <div class="plain-box">
-        <p style="margin:0;">下面把 2012 年纽约桑迪飓风（3,598.9 万条黄色出租车行程）和 2024 年美国飓风（县级 POI 流量）放进来作<b>补充方向性背景对照</b>。必须提前说清：三套数据的传感器和距离定义不一样（个人距家距离 vs 出租车单次行程距离 vs 县内流量），所以不能叫“严格同口径机制验证”，只看在相同 6 周窗口下，“短距先稳、长距滞后”的大方向是否也能看到。</p>
+        <p style="margin:0;">本节纳入 2012 年纽约桑迪飓风（3,598.9 万条黄色出租车行程）与 2024 年美国飓风（县级 POI 流量）作为<b>补充方向性背景对照</b>。需要说明的是，三套数据的传感器和距离定义不同（个人距家距离 vs 出租车单次行程距离 vs 县内流量），因此不构成严格同口径的机制验证，仅用于观察在相同 6 周窗口下是否同样存在“短距相对稳定、长距恢复滞后”的趋势。</p>
       </div>
       <div class="table-wrap">
         <table>
