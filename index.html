@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>灾后移动韧性与城市空间调整 · 完整研究报告</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
   <style>
     :root {
       --bg: #f6f8f9;
@@ -122,33 +132,40 @@
     .item-body p { margin: 0; font-size: 14.2px; color: var(--muted); }
 
     .index-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin: 16px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0 8px;
     }
     .index-card {
       background: #f8fbfc;
       border: 1px solid #d7e4ea;
-      border-top: 4px solid var(--accent);
+      border-left: 5px solid var(--accent);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: minmax(320px, 42%) 1fr;
+      gap: 14px 24px;
+      align-items: center;
     }
-    .index-card.good { border-top-color: var(--good); }
-    .index-card.warn { border-top-color: var(--warn); }
-    .index-card h4 { margin: 0 0 6px; font-size: 15px; color: #133440; }
+    .index-card.good { border-left-color: var(--good); }
+    .index-card.warn { border-left-color: var(--warn); }
+    .index-left h4 { margin: 0 0 8px; font-size: 15.2px; color: #133440; }
     .index-card .math-tag {
-      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-      font-size: 12.6px;
       background: #fff;
       border: 1px solid #e2ecef;
-      border-radius: 5px;
-      padding: 4px 8px;
-      margin: 6px 0 8px;
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin: 0;
       display: block;
       color: #0f2c36;
+      overflow-x: auto;
     }
-    .index-card p { margin: 0; font-size: 13.6px; color: var(--muted); }
+    .index-card .math-tag .katex-display { margin: 0.25em 0; }
+    .index-right p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.72; }
+    @media (max-width: 760px) {
+      .index-card { grid-template-columns: 1fr; }
+    }
 
     .part-banner {
       margin: 34px 0 16px;
@@ -194,16 +211,15 @@
       font-size: 13.5px;
     }
     .formula-line {
-      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Times New Roman", serif;
       background: #ffffff;
       border: 1px solid #e4ecef;
       border-radius: 6px;
-      padding: 7px 12px;
+      padding: 8px 14px;
       margin: 6px 0;
-      font-size: 13.6px;
       color: #102a33;
       overflow-x: auto;
     }
+    .formula-line .katex-display { margin: 0.2em 0; }
     .formula-note {
       margin: 6px 0 0;
       font-size: 13.4px;
@@ -291,33 +307,49 @@
     </div>
 
     <section class="card">
-      <h3>1. 怎么量韧性：周度维持率 <i>R<sub>t</sub></i> 与四维 Resilience Index</h3>
+      <h3>1. 怎么量韧性：周度维持率 \(R_t\) 与四维 Resilience Index</h3>
       <div class="formula-box">
-        <p class="f-title">核心基准：按相同星期几和共同有记录小时对齐计算 <i>R<sub>t</sub></i></p>
-        <div class="formula-line">R<sub>t</sub> = O<sub>t</sub> / B<sub>t</sub> &nbsp;&nbsp;(t = 1, 2, …, 12 周)</div>
-        <p class="formula-note"><b>大白话解释：</b>把灾后第 <i>t</i> 周某一天某个小时的观测活动量 <i>O<sub>t</sub></i>，除以地震前平时“同一个星期几、同一小时”的参考量 <i>B<sub>t</sub></i>。<i>R<sub>t</sub></i> = 1.0 代表和灾前一样；0.70 代表比平时少了 30%；1.15 代表比平时多了 15%。只在灾前灾后都有定位记录的共同小时里比较，能避免“手机断电没信号”被误算成活动下降。</p>
+        <p class="f-title">核心基准：按相同星期几和共同有记录小时对齐计算 \(R_t\)</p>
+        <div class="formula-line">$$R_t = \frac{O_t}{B_t}, \quad t = 1, 2, \dots, 12$$</div>
+        <p class="formula-note"><b>大白话解释：</b>把灾后第 \(t\) 周某一天某个小时的观测活动量 \(O_t\)，除以地震前平时“同一个星期几、同一小时”的参考量 \(B_t\)。\(R_t = 1.0\) 代表和灾前一样；\(0.70\) 代表比平时少了 30%；\(1.15\) 代表比平时多了 15%。只在灾前灾后都有定位记录的共同小时里比较，能避免“手机断电没信号”被误算成活动下降。</p>
       </div>
 
       <div class="index-grid">
         <div class="index-card">
-          <h4>① 综合韧性指数 <i>r</i>（与累计比 <i>R</i><sub>cum</sub>）</h4>
-          <span class="math-tag">r = (1/12) Σ min(R<sub>t</sub>, 1)<br>R<sub>cum</sub> = (Σ O<sub>t</sub>) / (Σ B<sub>t</sub>)</span>
-          <p><b>测什么：</b>看灾后 12 周整体“保住了平时多少成”。截断版 <i>r</i> 把单周上限封在 1.0，防止后期反弹把前期缺口盖掉；在 10–20 km 的 30 条序列上，<i>r</i> 和不封顶的累计比 <i>R</i><sub>cum</sub> 几乎完全一致（Spearman <i>ρ</i> = 0.990，五地区排序不变）。</p>
+          <div class="index-left">
+            <h4>① 综合韧性指数 \(r\)（与累计比 \(R_{\mathrm{cum}}\)）</h4>
+            <div class="math-tag">$$\begin{aligned} r &= \frac{1}{12}\sum_{t=1}^{12} \min(R_t,\, 1) \\ R_{\mathrm{cum}} &= \frac{\sum_{t=1}^{12} O_t}{\sum_{t=1}^{12} B_t} \end{aligned}$$</div>
+          </div>
+          <div class="index-right">
+            <p><b>测什么：</b>看灾后 12 周整体“保住了平时多少成”。截断版 \(r\) 把单周上限封在 1.0，防止后期反弹把前期缺口盖掉；在 10–20 km 的 30 条序列上，\(r\) 和不封顶的累计比 \(R_{\mathrm{cum}}\) 几乎完全一致（Spearman \(\rho = 0.990\)，五地区排序不变）。</p>
+          </div>
         </div>
         <div class="index-card warn">
-          <h4>② 冲击深度 <i>α</i>（最大跌幅）</h4>
-          <span class="math-tag">α = (1 − R<sub>t<sub>min</sub></sub>) × 100%</span>
-          <p><b>测什么：</b>地震刚发生后“最惨的时候跌了多少”（通常在第 1 周），用来区分抗跌还是不抗跌。</p>
+          <div class="index-left">
+            <h4>② 冲击深度 \(\alpha\)（最大跌幅）</h4>
+            <div class="math-tag">$$\alpha = \bigl(1 - R_{t_{\min}}\bigr) \times 100\%$$</div>
+          </div>
+          <div class="index-right">
+            <p><b>测什么：</b>地震刚发生后“最惨的时候跌了多少”（通常在第 1 周），用来区分抗跌还是不抗跌。</p>
+          </div>
         </div>
         <div class="index-card">
-          <h4>③ 恢复周次 <i>T</i><sub>90</sub> 与恢复历时 <i>D</i><sub>90</sub></h4>
-          <span class="math-tag">T<sub>90</sub> = min{ t ≥ t<sub>min</sub> : R<sub>t</sub> ≥ 0.90 }<br>D<sub>90</sub> = T<sub>90</sub> − t<sub>min</sub></span>
-          <p><b>测什么：</b>“第几周回到平时九成以上（<i>T</i><sub>90</sub>）”以及“从最低谷爬回九成花了多少周（<i>D</i><sub>90</sub>）”，把时间点和耗时分开算。</p>
+          <div class="index-left">
+            <h4>③ 恢复周次 \(T_{90}\) 与恢复历时 \(D_{90}\)</h4>
+            <div class="math-tag">$$\begin{aligned} T_{90} &= \min\{\, t \ge t_{\min} : R_t \ge 0.90 \,\} \\ D_{90} &= T_{90} - t_{\min} \end{aligned}$$</div>
+          </div>
+          <div class="index-right">
+            <p><b>测什么：</b>“第几周回到平时九成以上（\(T_{90}\)）”以及“从最低谷爬回九成花了多少周（\(D_{90}\)）”，把时间点和耗时分开算。</p>
+          </div>
         </div>
         <div class="index-card good">
-          <h4>④ 近距空间适应性 <i>ρ</i><sub>local</sub></h4>
-          <span class="math-tag">ρ<sub>local</sub> = (O<sub>0–1km,W1–4</sub> / B<sub>0–1km,W1–4</sub> − 1) × 100%</span>
-          <p><b>测什么：</b>灾后前四周里，居民离家 0–1 km 的活动比平时多了还是少了。正值说明活动向家门口集中，负值说明连家门口也在缩水。</p>
+          <div class="index-left">
+            <h4>④ 近距空间适应性 \(\rho_{\mathrm{local}}\)</h4>
+            <div class="math-tag">$$\rho_{\mathrm{local}} = \left(\frac{O_{0\text{–}1\,\mathrm{km},\,W1\text{–}4}}{B_{0\text{–}1\,\mathrm{km},\,W1\text{–}4}} - 1\right) \times 100\%$$</div>
+          </div>
+          <div class="index-right">
+            <p><b>测什么：</b>灾后前四周里，居民离家 0–1 km 的活动比平时多了还是少了。正值说明活动向家门口集中，负值说明连家门口也在缩水。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -477,7 +509,7 @@
     <section class="card">
       <h3>2.1 盯住同一个人：确实是“远处少去、家门口多去”</h3>
       <div class="plain-box">
-        <p style="margin:0;">只看群体曲线有一个漏洞：万一远处跌的是 A 群人、近处涨的是 B 群人呢？所以我们盯住<b>同一个人、在同一类功能背景网格里</b>的活动，同时算两个比例：<b>无条件联合比例 <i>P</i>(Far↓ &amp; Near↑)</b>（在所有平时会去远处的合格居民里，有多少人同时出现远处下降、近处上升）和<b>条件比例 <i>P</i>(Near↑ | Far↓)</b>（在远处下降的人里，有多少人近处上升），并用 5 km 空间分块自助法（<i>B</i> = 500）和平时普通窗口对比（图 4D）。</p>
+        <p style="margin:0;">只看群体曲线有一个漏洞：万一远处跌的是 A 群人、近处涨的是 B 群人呢？所以我们盯住<b>同一个人、在同一类功能背景网格里</b>的活动，同时算两个比例：<b>无条件联合比例 \(P(\mathrm{Far}\downarrow \land \mathrm{Near}\uparrow)\)</b>（在所有平时会去远处的合格居民里，有多少人同时出现远处下降、近处上升）和<b>条件比例 \(P(\mathrm{Near}\uparrow \mid \mathrm{Far}\downarrow)\)</b>（在远处下降的人里，有多少人近处上升），并用 5 km 空间分块自助法（\(B = 500\)）和平时普通窗口对比（图 4D）。</p>
       </div>
       <div class="plain-box good">
         <ul>
@@ -571,7 +603,7 @@
     <section class="card">
       <h3>直接比“灾后 − 平时”的净差值 Δβ：前两周普遍有效，四周主要看与原有出行范围的交互</h3>
       <div class="plain-box">
-        <p style="margin:0;">“灾后显著、平时不显著”并不等于两者真的有统计差异。我们专门构造了<b>两个严格不重叠的灾前普通窗口</b>（<b>P1</b>：[-59,-46]→[-45,-32]→[-31,-18]；<b>P2</b>：[-52,-39]→[-38,-25]→[-24,-11]），同时把距震中距离、分级海岸距、距福岛核电站距离、灾前总活跃度和观测天数全控住，用 <b>5 km 空间分块自助法（<i>B</i> = 500）</b>直接检验配对差值 <b>Δβ = β<sub>Real</sub> − β<sub>Normal</sub></b>（<i>n</i> = 1,641；残差 Moran's <i>I</i> 仅 0.0153，<i>p</i> = 0.08）。</p>
+        <p style="margin:0;">“灾后显著、平时不显著”并不等于两者真的有统计差异。我们专门构造了<b>两个严格不重叠的灾前普通窗口</b>（<b>P1</b>：\([-59,-46]\to[-45,-32]\to[-31,-18]\)；<b>P2</b>：\([-52,-39]\to[-38,-25]\to[-24,-11]\)），同时把距震中距离、分级海岸距、距福岛核电站距离、灾前总活跃度和观测天数全控住，用 <b>5 km 空间分块自助法（\(B = 500\)）</b>直接检验配对差值 <b>\(\Delta\beta = \beta_{\mathrm{Real}} - \beta_{\mathrm{Normal}}\)</b>（\(n = 1,641\)；残差 Moran's \(I = 0.0153\)，\(p = 0.08\)）。</p>
       </div>
       <div class="plain-box good">
         <ul>
