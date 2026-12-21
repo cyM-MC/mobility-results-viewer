@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>灾后出行韧性 · 完整分析报告</title>
+  <title>灾后移动恢复与城市空间调整 · 完整研究报告</title>
   <style>
     :root {
       --bg: #f6f8f9;
@@ -29,7 +29,7 @@
     header {
       background: #132c36;
       color: #fff;
-      padding: 16px 24px;
+      padding: 15px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -39,10 +39,10 @@
       top: 0;
       z-index: 20;
     }
-    header a { color: #d8eef5; text-decoration: none; font-size: 14px; font-weight: 600; }
+    header a { color: #d8eef5; text-decoration: none; font-size: 13.8px; font-weight: 600; }
     header a:hover { color: #fff; text-decoration: underline; }
-    .brand { font-size: 16px; letter-spacing: 0.5px; color: #fff; }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .brand { font-size: 15.5px; letter-spacing: 0.4px; color: #fff; font-weight: 700; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
     .btn-back {
       background: #1d8aa3;
       color: #fff !important;
@@ -52,14 +52,14 @@
     }
     main {
       max-width: 1120px;
-      margin: 28px auto 60px;
+      margin: 26px auto 64px;
       padding: 0 20px;
     }
     .hero {
-      background: linear-gradient(135deg, #163b47 0%, #1e5f74 100%);
+      background: linear-gradient(135deg, #143642 0%, #1d5d73 100%);
       color: #fff;
       border-radius: 16px;
-      padding: 30px 34px;
+      padding: 32px 34px;
       margin-bottom: 22px;
     }
     .hero .eyebrow {
@@ -67,16 +67,24 @@
       letter-spacing: 1px;
       opacity: 0.85;
       margin: 0 0 8px;
+      text-transform: uppercase;
     }
-    .hero h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.3; }
-    .hero p { margin: 0; font-size: 15px; opacity: 0.94; max-width: 840px; }
+    .hero h1 { margin: 0 0 12px; font-size: 26.5px; line-height: 1.32; }
+    .hero .core-q {
+      background: rgba(255,255,255,0.11);
+      border-left: 4px solid #7dd3fc;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 12px;
+      font-size: 14.8px;
+    }
+    .hero p { margin: 0; font-size: 14.8px; opacity: 0.94; max-width: 920px; }
 
-    /* Four stacked row items */
     .summary-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
     .summary-item {
       background: var(--card);
@@ -92,8 +100,8 @@
     .summary-item.warn { border-left-color: var(--warn); }
     .summary-item.good { border-left-color: var(--good); }
     .item-num {
-      flex: 0 0 28px;
-      height: 28px;
+      flex: 0 0 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent);
@@ -110,17 +118,15 @@
     .item-body p { margin: 0; font-size: 14.2px; color: var(--muted); }
 
     .part-banner {
-      margin: 32px 0 16px;
-      padding: 14px 20px;
+      margin: 34px 0 16px;
+      padding: 15px 20px;
       background: var(--accent-soft);
       border-left: 5px solid var(--accent);
       border-radius: 8px;
     }
-    .part-banner.ext {
-      background: var(--good-soft);
-      border-left-color: var(--good);
-    }
-    .part-banner h2 { margin: 0 0 4px; font-size: 20px; }
+    .part-banner.good { background: var(--good-soft); border-left-color: var(--good); }
+    .part-banner.supp { background: #f1f5f7; border-left-color: #5b707a; }
+    .part-banner h2 { margin: 0 0 4px; font-size: 20px; color: #132c36; }
     .part-banner p { margin: 0; font-size: 14px; color: var(--muted); }
 
     section.card {
@@ -133,7 +139,7 @@
     }
     section.card h3 {
       margin: 0 0 12px;
-      font-size: 18.5px;
+      font-size: 18.2px;
       color: #133440;
     }
     .formula-box {
@@ -158,7 +164,7 @@
       border-radius: 6px;
       padding: 7px 12px;
       margin: 6px 0;
-      font-size: 13.8px;
+      font-size: 13.6px;
       color: #102a33;
       overflow-x: auto;
     }
@@ -174,21 +180,15 @@
       border-radius: 10px;
       padding: 14px 18px;
       margin: 14px 0 18px;
-      font-size: 14.6px;
+      font-size: 14.5px;
     }
-    .plain-box.highlight {
-      background: var(--warn-soft);
-      border-color: #f3cfc4;
-    }
-    .plain-box.good {
-      background: var(--good-soft);
-      border-color: #c2e5dc;
-    }
+    .plain-box.highlight { background: var(--warn-soft); border-color: #f3cfc4; }
+    .plain-box.good { background: var(--good-soft); border-color: #c2e5dc; }
     .plain-box ul { margin: 6px 0 0; padding-left: 20px; }
     .plain-box li { margin-bottom: 6px; }
 
     .fig-wrap {
-      margin: 18px 0 8px;
+      margin: 18px 0 10px;
       text-align: center;
     }
     .fig-wrap img {
@@ -206,21 +206,9 @@
     }
 
     .table-wrap { overflow-x: auto; margin: 14px 0; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    th {
-      background: #f2f6f8;
-      font-weight: 600;
-      color: #21404c;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f2f6f8; font-weight: 600; color: #21404c; }
     tr:hover td { background: #fafcfd; }
     .tag-good { color: var(--good); font-weight: 700; }
     .tag-warn { color: var(--warn); font-weight: 700; }
@@ -229,7 +217,7 @@
       text-align: center;
       color: var(--muted);
       font-size: 13px;
-      margin-top: 36px;
+      margin-top: 38px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
     }
@@ -237,667 +225,422 @@
 </head>
 <body>
   <header>
-    <span class="brand">MOBILITY OBSERVATORY · 完整分析报告</span>
+    <span class="brand">MOBILITY OBSERVATORY · 研究结果报告</span>
     <nav class="nav-links">
-      <a href="#metrics">指标与公式</a>
-      <a href="#sec-regions">五地区对比</a>
-      <a href="#sec-functions">六类场所</a>
-      <a href="#sec-equity">医疗人群差异</a>
-      <a href="#sec-distance">距家距离延伸</a>
-      <a href="#sec-drivers">影响因素</a>
-      <a href="#sec-continuous">连续曲面与跨国迁移</a>
-      <a href="#sec-individual">个体比例与日常案例</a>
-      <a href="#sec-validation">稳健性与方法审计</a>
-      <a href="#sec-urban">城市空间机制</a>
-      <a href="#sec-external">跨国背景对照</a>
+      <a href="#intro">核心问题</a>
+      <a href="#finding-1">发现一：总体掩蔽</a>
+      <a href="#finding-2">发现二：个体与多中心</a>
+      <a href="#finding-3">发现三：条件性关联</a>
+      <a href="#discussion">讨论与启示</a>
+      <a href="#supplement">方法与补充材料</a>
       <a class="btn-back" href="./explorer.html">交互式数据查询 →</a>
     </nav>
   </header>
 
   <main>
-    <div class="hero">
-      <p class="eyebrow">2011 东日本大地震 · 五地区 12 周出行数据</p>
-      <h1>灾后总体移动恢复掩盖的城市内部空间调整分化</h1>
-      <p><b>核心研究主线：</b>灾后总体移动量的回升，可能掩盖居民活动范围的持续改变；这种改变在城市内部并不均匀，并与灾前活动范围及附近的空间功能选择有关。本报告以同队列总体–分距离掩蔽审计与多中心城市空间机制为核心（第 11–12 节），辅以五地区、六类功能背景网格与三类人群的基础格局、个体轨迹分布与系统稳健性审计（第 1–10 节），并将连续曲面与跨国多灾种案例作为补充背景（第 6 节、第 13 节）。</p>
+    <!-- HERO & CORE QUESTION -->
+    <div class="hero" id="intro">
+      <p class="eyebrow">2011 东日本大地震 · 五府县 49,044 名居民 12 周轨迹分析</p>
+      <h1>灾后总体移动恢复掩盖的城市内部空间活动缺口与条件性调整</h1>
+      <div class="core-q">
+        <b>核心研究问题：</b>灾后总体移动活动恢复，是否意味着居民原有的活动范围也恢复？城市内部的空间条件与居民灾前出行模式，如何对应不同的恢复过程？
+      </div>
+      <p><b>一句话主结论：</b>灾后移动总量的回升可能掩盖持续的空间活动缺口，而居民如何调整活动范围，与城市内部的空间选择及其灾前出行模式共同相关。本文按“一个核心问题、三个递进发现”组织主文结果，并将方法定义、稳健性审计、连续拟合及跨国多灾种背景对照按逻辑递进归档于补充材料。</p>
     </div>
 
+    <!-- THREE PROGRESSIVE FINDINGS AT A GLANCE -->
     <div class="summary-list">
-      <div class="summary-item warn">
+      <div class="summary-item">
         <div class="item-num">1</div>
         <div class="item-body">
-          <h3>总体活动回升下，宫城、岩手、千叶近距增长而福岛呈现不同模式</h3>
-          <p>中远距离活动受阻时，宫城、岩手、千叶距家 0–1 公里的功能背景网格活动较灾前增加 8%–10%；福岛则呈现不同模式，0–1 公里活动较灾前下降 3.5%，远近距离同步偏低。</p>
+          <h3>发现一：总体恢复掩盖了中远距离活动缺口</h3>
+          <p>以宫城为例，在完全相同的队列与有效日期下，灾后前四周全距离活动强度比值已达 <b>0.994</b>（接近灾前），而距家 <b>10–20 km</b> 的比值仅为 <b>0.740</b>（仍低约 26%）；总体指标与分距离指标给出的恢复判断存在实质背离。</p>
         </div>
       </div>
-      <div class="summary-item">
+      <div class="summary-item good">
         <div class="item-num">2</div>
         <div class="item-body">
-          <h3>医疗与教育功能背景网格活动最稳，交通与办公功能背景恢复最慢</h3>
-          <p>东北重灾三县中，医疗与教育功能背景网格的活动在 3.3–3.7 周回到灾前九成以上；交通站点与办公功能背景网格跌得最深、恢复较慢（4.3–5.3 周）。</p>
+          <h3>发现二：总体差异对应同一用户的活动调整，并集中于多中心城市空间</h3>
+          <p>同一用户在商业功能背景下出现“远处减少、附近增加”的无条件联合比例从普通窗口的 <b>12.6%</b> 上升至灾后的 <b>26.6%</b>（净增 +14.0 pp）。多中心划分后，<b>次级城市中心</b> 0–1 km 活动增长最高（<b>+25.2%</b>），主要中心 +8.9%，真正近郊 +14.1%，乡村接近不变（−0.4%）。</p>
         </div>
       </div>
       <div class="summary-item warn">
         <div class="item-num">3</div>
         <div class="item-body">
-          <h3>短活动范围组表现出较弱的近距离活动增长</h3>
-          <p>灾前长活动范围组在 0–1 公里医疗功能背景网格中的活动较灾前增加 15.8%；短活动范围组则表现出较弱的近距离活动增长（医疗功能背景 −2.8%，总体维持率亦偏低）。</p>
-        </div>
-      </div>
-      <div class="summary-item good">
-        <div class="item-num">4</div>
-        <div class="item-body">
-          <h3>多中心城市内部梯度：次级城市中心调整最强，且与附近空间选择相关</h3>
-          <p>拆分多中心层级后，次级城市中心（+25.2%）与高密度区呈现最强的 0–1 公里活动增长与掩蔽缺口；在精细暴露控制与 36 层精确匹配下，附近空间选择较多组仍表现出显著更高的灾后近距调整（配对超额 +0.086 hrs/day，<i>p</i> = 0.004）。</p>
+          <h3>发现三：附近空间选择的关联取决于居民原有活动范围与灾后阶段</h3>
+          <p>灾后前两周，2 km 附近功能选择丰度与近距离活动增长呈正向超额关联（Δβ = +0.045 至 +0.047，<i>p</i> ≤ 0.040）；到四周，线性主效应在部分严格设定下不显著，但<b>“周边选择 × 灾前活动范围”交互项在全部模型（含同一 5 km 区块内部固定效应，Δβ = +0.051，<i>p</i> = 0.012）下仍稳健为正</b>。</p>
         </div>
       </div>
     </div>
 
-    <!-- METRICS & FORMULAS -->
-    <section class="card" id="metrics">
-      <h3>核心指标定义与计算公式</h3>
-      <p>每周先按相同星期几和共同有记录的小时，算出灾后访问累计量 <i>O<sub>t</sub></i> 与灾前参考累计量 <i>B<sub>t</sub></i>，得到第 <i>t</i> 周的维持率 <i>R<sub>t</sub></i>（<i>t</i> = 1, 2, …, 12）。在此基础上计算 4 个核心指标：</p>
-      <div class="formula-box">
-        <p class="f-title">1. 周维持率 R<sub>t</sub>、截断韧性 r 与 累计维持比 R<sub>cum</sub></p>
-        <div class="formula-line">R<sub>t</sub> = O<sub>t</sub> / B<sub>t</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = (1 / 12) · Σ<sub>t=1..12</sub> min(R<sub>t</sub>, 1) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; R<sub>cum</sub> = (Σ<sub>t=1..12</sub> O<sub>t</sub>) / (Σ<sub>t=1..12</sub> B<sub>t</sub>)</div>
-        <p class="formula-note">说明：截断韧性 r 按周等权并将超基线表现（R<sub>t</sub> &gt; 1）截断为 1，用于专门度量 12 周内的累积受损缺口，防止后期反弹掩盖急性中断；累计维持比 R<sub>cum</sub> 按参考量加权且允许后期反弹抵消缺口。敏感性核验显示二者在 10–20 km 的 30 组“地区×场所”序列上高度一致（Spearman ρ = 0.990，Pearson r = 0.996，五地区排序完全一致；详见第 10 节图 14A）。</p>
-      </div>
-      <div class="formula-box">
-        <p class="f-title">2. 扰动幅度（Disruption amplitude，α）、恢复周次（T<sub>90</sub>）与 自谷底恢复历时（D<sub>90</sub>）</p>
-        <div class="formula-line">α = max(0, 1 − min<sub>t</sub> R<sub>t</sub>) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; T<sub>90</sub> = min{ t ≥ t<sub>min</sub> | R<sub>t</sub> ≥ 0.90 } &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; D<sub>90</sub> = T<sub>90</sub> − t<sub>min</sub></div>
-        <p class="formula-note">说明：α 表示最差一周（第 t<sub>min</sub> 周）相对平时的降幅；T<sub>90</sub> 表示自谷底起首次回到平时 90% 以上的<b>灾后周序号</b>（若从未跌破 90%，记为 0）；D<sub>90</sub> = T<sub>90</sub> − t<sub>min</sub> 表示<b>从谷底回到 90% 所需的历时周数</b>。东北三县谷底均在第 1 周（t<sub>min</sub> = 1），因此 D<sub>90</sub> = T<sub>90</sub> − 1；而京都第 8 周假期回落（t<sub>min</sub> = 8）后第 9 周即回升，T<sub>90</sub> = 9.0 周对应 D<sub>90</sub> 仅 1.0 周。</p>
-      </div>
-      <div class="formula-box">
-        <p class="f-title">3. 空间适应性（Spatial adaptability，ρ<sub>local</sub>，灾后前 4 周，0–1 km）</p>
-        <div class="formula-line">ρ<sub>local</sub> = ( Σ<sub>t=1..4</sub> O<sub>t, 0–1 km</sub> ) / ( Σ<sub>t=1..4</sub> B<sub>t, 0–1 km</sub> ) − 1</div>
-        <p class="formula-note">说明：正值表示灾后前 4 周家门口 1 公里内的活动比平时多（就近顶上、吸收冲击）；负值表示连家门口的活动也比平时少。</p>
-      </div>
-    </section>
-
-    <!-- PART 1 -->
-    <div class="part-banner" id="sec-regions">
-      <h2>第一部分：五地区、六类场所与三类人群的核心结果</h2>
-      <p>中远距离严格固定在单一距离档 <b>10–20 公里</b>（不跨距离档合并，与页面原有单档口径一致），空间适应性固定看 <b>0–1 公里</b>。</p>
+    <!-- ================================================================= -->
+    <!-- RESULTS 1 -->
+    <!-- ================================================================= -->
+    <div class="part-banner" id="finding-1">
+      <h2>发现一（Results 1）：总体活动恢复掩盖了中远距离活动缺口</h2>
+      <p>首先在完全相同的用户队列与匹配日期上确立“总体接近恢复、中远距离仍有缺口”的核心现象，并用无饱和强度口径、普通窗口对照与尺度检验排除测量伪影。</p>
     </div>
 
     <section class="card">
-      <h3>1. 五地区对比：韧性、扰动幅度、持续时长与空间适应性</h3>
+      <h3>1.1 同口径总体–分距离掩蔽：排除样本切换与二值天花板效应</h3>
+      <div class="plain-box">
+        <p style="margin:0;">如果仅看汇总到全距离的活跃指标，灾后城市活动很快接近常态；但当我们将指标固定在<b>完全相同的统一用户队列与有效匹配日期</b>，并在日访问计算前合并目标记录，同步比较<b>Est-A</b>（共同小时匹配日命中概率）、<b>Est-B</b>（直接二值访问日）与<b>Est-C</b>（活跃小时访问强度，无二值 1.0 上限饱和）三种口径，全距离与分距离给出截然不同的恢复判断。</p>
+      </div>
+      <div class="plain-box good">
+        <ul>
+          <li><b>无上限饱和口径（Est-C）下掩蔽缺口反而更显著：</b>宫城灾后前四周全距离活跃小时比值已达 <b>0.994</b>，而距家 <b>10–20 km</b> 仅为 <b>0.740</b>，原始掩蔽缺口达 <b>+0.254</b>；扣除对称 4 周灾前普通窗口波动后，净超额掩蔽达 <b>+0.297</b>。Est-A 口径下宫城净超额掩蔽为 <b>+0.244</b>，岩手与福岛亦分别保持 <b>+0.129</b> 与 <b>+0.104</b>，而轻度波及的千叶（+0.015）与对照京都（+0.027）接近零。</li>
+          <li><b>对观测稳定性与网格尺度稳健：</b>收紧至高稳定观测子队列（≥16 匹配日）或将 500 m 功能网格聚合至 1,000 m，五地区 10–20 km 受损梯度（宫城 0.77–0.79、福岛 0.81–0.84、岩手 0.84–0.89、千叶 0.94–0.98、京都 1.02–1.03）保持稳定。</li>
+        </ul>
+      </div>
+      <div class="fig-wrap">
+        <a href="./figures/fig12_phase1_common_audit.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig12_phase1_common_audit.png?v=20261221-p0" loading="lazy" alt="同口径全距离与分距离掩蔽审计及天花板效应排除"></a>
+        <p class="fig-cap">图 1（对应主文 Results 1）：A 统一队列下全距离与 10–20 km 在 Est-A（匹配概率）与 Est-C（无饱和活跃小时）下的对比；B 扣除灾前普通窗口后的净掩蔽缺口（含 95% 区间）；C 0–1 km 活动变化在真实灾后与普通窗口下的对比；D 高稳定观测子队列（≥16 天）与 1,000 m 网格尺度敏感性。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>1.2 五府县与六类功能背景的恢复格局：中远距离缺口与近距分化的空间底图</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>地区（距震中）</th>
-              <th>截断韧性 <i>r</i>（累计比 <i>R</i><sub>cum</sub>）</th>
-              <th>扰动幅度 <i>α</i></th>
-              <th>恢复周次 <i>T</i><sub>90</sub>（历时 <i>D</i><sub>90</sub>）</th>
-              <th>空间适应性 <i>ρ</i><sub>local</sub></th>
-              <th>主要特征</th>
+              <th>地区（震中距 / 样本量）</th>
+              <th>10–20 km 12 周韧性 <i>r</i>（累计比）</th>
+              <th>第 1 周跌幅 <i>α</i></th>
+              <th>恢复周次 <i>T</i><sub>90</sub>（自谷底历时）</th>
+              <th>0–1 km 前 4 周变化 <i>ρ</i><sub>local</sub></th>
+              <th>空间恢复特征</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>宫城</b>（131 km）</td>
-              <td>0.911（0.927）</td>
-              <td>−33.8%</td>
-              <td>W4.5（历时 3.5 周）</td>
-              <td class="tag-good">+8.9%</td>
-              <td>离震中最近，中远距离摔得重，但家门口承接住了</td>
+              <td><b>京都</b>（682 km / 14,741）</td>
+              <td class="tag-good">0.983（1.015）</td>
+              <td>−6.7%</td>
+              <td>第 1 周（0 周）</td>
+              <td>−0.9%</td>
+              <td>远方无震对照，全年平稳</td>
             </tr>
             <tr>
-              <td><b>福岛</b>（177 km）</td>
-              <td class="tag-warn">0.887（0.905，最低）</td>
-              <td class="tag-warn">−35.2%（最深）</td>
-              <td>W4.8（历时 3.8 周）</td>
-              <td class="tag-warn">−3.5%（唯一为负）</td>
-              <td>远近距离同步受损，呈现不同地区模式</td>
+              <td><b>千叶</b>（361 km / 19,205）</td>
+              <td class="tag-good">0.958（0.971）</td>
+              <td>−18.7%</td>
+              <td>第 2 周（1 周）</td>
+              <td class="tag-good">+8.0%</td>
+              <td>轻度波及，迅速回稳并伴近距增长</td>
             </tr>
             <tr>
-              <td><b>岩手</b>（188 km）</td>
-              <td>0.946（0.958）</td>
-              <td>−21.1%</td>
-              <td>W2.8（历时 1.8 周）</td>
-              <td class="tag-good">+10.3%（最强）</td>
-              <td>恢复最快，家门口替代最明显</td>
+              <td><b>岩手</b>（162 km / 4,030）</td>
+              <td>0.941（0.960）</td>
+              <td>−29.9%</td>
+              <td>第 4 周（3 周）</td>
+              <td class="tag-good">+9.5%</td>
+              <td>重灾区，0–1 km 活动显著增长</td>
             </tr>
             <tr>
-              <td><b>千叶</b>（361 km）</td>
-              <td>0.984（0.990）</td>
-              <td>−8.0%</td>
-              <td>W1.5（历时 0.2 周）</td>
-              <td class="tag-good">+7.8%</td>
-              <td>中远距离轻微受扰，顺势转向家门口活动</td>
+              <td><b>宫城</b>（129 km / 6,964）</td>
+              <td class="tag-warn">0.916（0.935）</td>
+              <td class="tag-warn">−38.2%</td>
+              <td>第 5 周（4 周）</td>
+              <td class="tag-good">+8.2%</td>
+              <td>中远距受损最深，但 0–1 km 明显增长</td>
             </tr>
             <tr>
-              <td><b>京都</b>（693 km 对照）</td>
-              <td>0.984（0.992）</td>
-              <td>−13.0%*</td>
-              <td>W9.0*（历时 1.0 周）</td>
-              <td>+1.4%</td>
-              <td>基本不受地震影响（*第 8 周为五一黄金周假期回落）</td>
+              <td><b>福岛</b>（184 km / 4,104）</td>
+              <td class="tag-warn">0.903（0.922）</td>
+              <td class="tag-warn">−36.1%</td>
+              <td class="tag-warn">第 5 周（4 周）</td>
+              <td class="tag-warn">−3.5%</td>
+              <td>呈现不同地区模式：远近距离同步偏低</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="plain-box highlight">
-        <ul>
-          <li>对照左下（图 c）和右下（图 d）可以看到：千叶、岩手、宫城在远处受阻时，家门口 0–1 公里几乎全线为正（绿色柱）；唯有排在最底部的福岛出现一片红色，说明远处跌得最惨的同时，家门口也在萎缩（办公 −8.5%、交通 −9.7%）。</li>
-          <li>京都第 8 周出现一次短时下探（因此图 b 中京都的 T<sub>90</sub> 落在第 9 周），对应 2011 年日本五一黄金周假期，平时通勤与教育功能区活动短暂减少，第 9 周即恢复常态，并非地震所致。</li>
-        </ul>
-      </div>
-      <div class="fig-wrap">
-        <a href="./figures/nm_exact_fig2.png?v=20261220-terms" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig2.png?v=20261220-terms" loading="lazy" alt="五地区 10-20 km 时序、扰动参数与30组排名图"></a>
-        <p class="fig-cap">a：五地区 10–20 km 逐周变化；b：扰动幅度 α 与扰动持续时长 T<sub>90</sub>；c、d：30 个“地区×场所”组合的空间适应性 ρ<sub>local</sub> 与韧性 r 并排排名。</p>
-      </div>
-    </section>
-
-    <section class="card" id="sec-functions">
-      <h3>2. 六类场所对比：民生刚需与交通通勤的分化</h3>
-      <div class="formula-box">
-        <p class="f-title">按场所汇总的计算口径（东北三县：宫城、福岛、岩手）</p>
-        <div class="formula-line">r̄<sub>cat</sub> = (1 / 3) · Σ<sub>reg ∈ {宫城, 福岛, 岩手}</sub> r<sub>reg, cat, 10–20 km</sub></div>
-        <p class="formula-note">说明：每个地区×场所先各自按 12 周缺口算出 r、α、T<sub>90</sub>，图中柱子为五地区均值，彩色点标出五个地区各自的实际数值。</p>
-      </div>
       <div class="plain-box">
         <ul>
-          <li><b>教育（<i>r</i> = 0.933）、商业（0.926）、医疗（0.925）功能背景网格活动最稳：</b>医疗功能背景在 3.3 周回到平时九成以上，反映日常基础服务相关空间背景的活动维持度较高。</li>
-          <li><b>交通站点（<i>r</i> = 0.883，5.3 周恢复）和办公（<i>r</i> = 0.900，4.3 周恢复）最慢：</b>宫城的蓝色交通线和福岛的蓝、粉线明显落在最下方，说明灾后恢复慢主要卡在铁路、道路和办公场所的修复进度上。</li>
+          <li><b>功能背景分化：</b>在东北重灾三县 10–20 km 距离档，<b>教育（<i>r</i> = 0.933）、商业（0.926）、医疗（0.925）</b>功能背景网格的活动相对稳健（3.3–3.7 周回到九成以上）；而<b>交通站点（0.896）与办公（0.910）</b>功能背景跌得最深、恢复较慢（4.3–5.3 周）。</li>
+          <li><b>指标口径说明：</b>10–20 km 30 条序列上，截断韧性 <i>r</i> 与累计比 <i>R</i><sub>cum</sub> 高度一致（Spearman <i>ρ</i> = 0.990），五地区排序完全不变；详见补充材料 S1。</li>
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_exact_fig3_functions.png?v=20261220-terms" target="_blank" rel="noopener"><img src="./figures/nm_exact_fig3_functions.png?v=20261220-terms" loading="lazy" alt="六类功能区在五地区的时序、韧性、扰动幅度与扰动持续时长对比"></a>
-        <p class="fig-cap">上排：五个地区 10–20 km 六类场所 12 周走势；下排：韧性 r、扰动幅度 α、扰动持续时长 T<sub>90</sub>。</p>
+        <a href="./figures/fig2_nm_resilience_adaptability.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig2_nm_resilience_adaptability.png?v=20261220-5reg" loading="lazy" alt="五地区12周恢复轨迹、恢复周次与0-1km近距变化"></a>
+        <p class="fig-cap">图 2：五地区距家 10–20 km 12 周周度维持率曲线（a）、四维指标对比（b–c）与 0–1 km 近距活动变化（d）。</p>
       </div>
     </section>
 
-    <section class="card" id="sec-equity">
-      <h3>3. 不同活动范围人群的医疗功能背景活动差异</h3>
-      <div class="formula-box">
-        <p class="f-title">人群分组与 0–1 km 医疗功能背景依赖占比</p>
-        <div class="formula-line">Share<sub>0–1 km</sub> = ( Σ<sub>t=1..12</sub> B<sub>t, 0–1 km</sub> ) / ( Σ<sub>b=0..6</sub> Σ<sub>t=1..12</sub> B<sub>t, b</sub> )</div>
-        <p class="formula-note">说明：先按灾前每日最远出行距离中位数 S 的三分位数，把同一地区的人分为短、中、长活动范围三组；Share<sub>0–1 km</sub> 衡量每组人灾前医疗功能背景网格活动集中于距家 1 公里以内的比例。</p>
-      </div>
-      <div class="plain-box highlight">
-        <ul>
-          <li><b>灾前空间分布差异显著：</b>长活动范围组灾前距家 1 公里以内仅占其医疗功能背景网格活动的 <b>16.2%</b>；短活动范围组 1 公里以内占比达 <b>38.1%</b>，为长活动范围组的 <b>2.35 倍</b>。</li>
-          <li><b>长活动范围组近距显著增长：</b>灾后前 4 周，长活动范围组在 0–1 公里医疗功能背景网格中的活动较灾前<b>增加 15.8%</b>（宫城第 1 周升至 1.71）。</li>
-          <li><b>短活动范围组表现出较弱的近距离活动增长：</b>短活动范围组灾后前 4 周 0–1 公里医疗功能背景网格活动较灾前<b>减少 2.8%</b>（福岛第 1 周降至 0.83，全部功能类均值减少 <b>5.0%</b>），整体维持率亦偏低（0.941，长活动范围组为 0.971）。</li>
-        </ul>
-      </div>
-      <div class="fig-wrap">
-        <a href="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" loading="lazy" alt="五地区功能区与医疗人群公平性对比图"></a>
-        <p class="fig-cap">下半部分（d–f）展示五个地区医疗 0–1 km 三类人群走势、灾前家门口依赖占比与空间适应性 ρ<sub>local</sub> 对比，以及医疗韧性 r 对比。</p>
-      </div>
-    </section>
-
-    <!-- PART 2 -->
-    <div class="part-banner ext" id="sec-distance">
-      <h2>第二部分：展开全部 7 档距家距离 × 6 类场所</h2>
-      <p>把 0–1 km 到 100+ km 全部 7 档距离放入同一套指标体系，定位受损最深的空间区段与涨跌转折点。</p>
+    <!-- ================================================================= -->
+    <!-- RESULTS 2 -->
+    <!-- ================================================================= -->
+    <div class="part-banner good" id="finding-2">
+      <h2>发现二（Results 2）：总体差异对应同一用户的活动调整与多中心城市空间分化</h2>
+      <p>从群体曲线下沉至同一用户与多中心城市形态，验证总体曲线背后确实存在个体层面的“远降近升”空间调整，并揭示原单中心视角下被误判为“郊区优势”的次级城市中心格局。</p>
     </div>
 
     <section class="card">
-      <h3>4. 距家距离衰减、空间转折点与“距离 × 场所”色块矩阵</h3>
-      <div class="formula-box">
-        <p class="f-title">各距离档 d 的韧性 r(d) 与前 4 周累计比值 R<sub>W1–4</sub>(d)</p>
-        <div class="formula-line">r(d) = 1 − (1 / 12) · Σ<sub>t=1..12</sub> max(0, 1 − R<sub>t</sub>(d)) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; R<sub>W1–4</sub>(d) = ( Σ<sub>t=1..4</sub> O<sub>t</sub>(d) ) / ( Σ<sub>t=1..4</sub> B<sub>t</sub>(d) )</div>
-        <p class="formula-note">说明：R<sub>W1–4</sub>(d) &gt; 1 代表该距离档在灾后前 4 周比平时更活跃（绿色区）；R<sub>W1–4</sub>(d) &lt; 1 代表低于平时（红色区）；曲线穿过 1.0 的位置即空间转折点。</p>
+      <h3>2.1 同一用户同类功能背景的“远降近升”空间调整</h3>
+      <div class="plain-box">
+        <p style="margin:0;">为排除“远距下降与近距上升来自不同人群”的生态谬误，我们在东北三县配对共同合格队列上，针对<b>同一用户、同一功能背景类别</b>，同时计算<b>无条件联合比例 <i>P</i>(Far↓ &amp; Near↑)</b> 与<b>条件比例 <i>P</i>(Near↑ | Far↓)</b>，并与灾前普通窗口作配对 5 km 空间分块自助法对比（图 3D）。</p>
+      </div>
+      <div class="plain-box good">
+        <ul>
+          <li><b>五类功能背景呈现显著高于常态的同人“远降近升”：</b>灾后 W1–4 东北三县无条件联合比例在<b>商业（26.6% vs 普通窗口 12.6%，净增 +14.0 pp</b>，5 km CI [+11.7, +16.2]）、<b>休闲（24.7% vs 12.9%，+11.8 pp）</b>、<b>办公（21.1% vs 9.6%，+11.5 pp）</b>、<b>医疗（21.3% vs 10.2%，+11.2 pp）</b>与<b>教育（22.1% vs 11.2%，+10.9 pp）</b>上均大幅超出普通窗口波动。</li>
+          <li><b>交通功能背景呈现不同调整模式（区分双分母）：</b>交通功能背景的无条件联合比例仅微增（<b>9.6% vs 6.4%，+3.3 pp</b>），而条件比例 <i>P</i>(Near↑ | Far↓) 基本不变（<b>15.5% vs 16.0%</b>）。两者分母不同：联合比例的小幅上升主要由灾后中远距交通活动下降者比例扩大所驱动，条件在下降者内部并未见额外近距增长；其具体原因仍需结合 2011 年交通运行与停运资料验证。</li>
+          <li><b>证据边界：</b>同人同类功能背景下的活动转移证实了居民活动范围的空间收缩与重配，但尚不能直接等同于获得了等量、等质的实际服务（设施灾后是否开放、容量是否充足仍需同期服务资料核验）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>2.2 多中心城市内部梯度重构：次级城市中心调整最强（附分类转换矩阵）</h3>
+      <div class="plain-box">
+        <p style="margin:0;">东北三县包含多中心城市体系（仙台、盛冈、福岛/郡山/磐城等主要中心，以及石卷、大崎、一关、北上、花卷、宫古、会津若松等次级城市中心）。我们将统一队列（<i>n</i> = 2,789）按<b>多中心四层级</b>划分，并与旧单中心划分作 3×4 交叉转换审计（图 4A）及零 CBD 假设的纯功能网格密度分级交叉验证（图 3A）。</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>距家距离档</th>
-              <th>东北三县前 4 周 <i>R</i><sub>W1–4</sub></th>
-              <th>扰动幅度 <i>α</i></th>
-              <th>扰动持续时长 <i>T</i><sub>90</sub></th>
-              <th>韧性 <i>r</i>(<i>d</i>)</th>
-              <th>空间特征</th>
+              <th>多中心城市层级（统一队列 <i>n</i> = 2,789）</th>
+              <th>用户数 / 5 km 区块数</th>
+              <th>2 km 功能网格均值</th>
+              <th>全距离 Est-A</th>
+              <th>10–20 km Est-A</th>
+              <th>掩蔽缺口（All − 10–20）</th>
+              <th>0–1 km Est-C 增幅（5 km CI）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>0–1 km</b></td>
-              <td class="tag-good">105.2%（+5.2%）</td>
-              <td>−9.5%</td>
-              <td>1.4 周</td>
-              <td>0.957</td>
-              <td>家门口兜底区，就近承接日常活动</td>
+              <td><b>主核心（Primary Core）</b></td>
+              <td>735 / 20</td>
+              <td>42.3</td>
+              <td>0.962</td>
+              <td>0.779</td>
+              <td><b>+0.183</b></td>
+              <td>+8.9% [+0.2%, +17.5%]</td>
             </tr>
             <tr>
-              <td><b>1–5 km</b></td>
-              <td>98.4%</td>
-              <td>−12.0%</td>
-              <td>3.6 周</td>
-              <td>0.963</td>
-              <td>空间转折点，由增转降</td>
+              <td><b>次级城市中心（Secondary Center）</b></td>
+              <td>888 / 116</td>
+              <td>32.7</td>
+              <td>0.982</td>
+              <td>0.789</td>
+              <td class="tag-warn"><b>+0.193</b></td>
+              <td class="tag-good"><b>+25.2% [+16.8%, +35.6%]</b></td>
             </tr>
             <tr>
-              <td><b>5–10 km</b></td>
-              <td>90.7%</td>
-              <td>−17.2%</td>
-              <td>3.5 周</td>
-              <td>0.937</td>
-              <td>跨街道出行明显减少</td>
+              <td><b>真正近郊 / 外围（True Suburb）</b></td>
+              <td>882 / 285</td>
+              <td>11.0</td>
+              <td>0.958</td>
+              <td>0.896</td>
+              <td>+0.062</td>
+              <td>+14.1% [+2.9%, +26.1%]</td>
             </tr>
             <tr>
-              <td><b>10–20 km</b></td>
-              <td>84.9%</td>
-              <td>−30.0%</td>
-              <td>4.1 周</td>
-              <td>0.915</td>
-              <td>跨区通勤与就医大幅缩水</td>
-            </tr>
-            <tr>
-              <td><b>20–50 km</b></td>
-              <td class="tag-warn">78.3%（最低）</td>
-              <td class="tag-warn">−43.3%（最深）</td>
-              <td class="tag-warn">4.7 周（最慢）</td>
-              <td class="tag-warn">0.899（最低）</td>
-              <td>中长途最痛区，交通中断影响最集中</td>
-            </tr>
-            <tr>
-              <td><b>50–100 km</b></td>
-              <td>93.9%</td>
-              <td>−38.7%</td>
-              <td>3.2 周</td>
-              <td>0.950</td>
-              <td>长途逐步混入返乡与异地流动</td>
-            </tr>
-            <tr>
-              <td><b>100+ km</b></td>
-              <td class="tag-good">140.8%（+40.8%）</td>
-              <td>−7.1%</td>
-              <td>0.9 周</td>
-              <td>0.989</td>
-              <td>超远距离出行增幅（含灾前常规长途基线，核减灾前伪事件后仅福岛呈正净增 +4.9 pp）</td>
+              <td><b>远郊乡村（Rural Outer）</b></td>
+              <td>284 / 204</td>
+              <td>2.7</td>
+              <td>1.010</td>
+              <td>0.865</td>
+              <td>+0.145</td>
+              <td>−0.4% [−21.0%, +20.3%]</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="plain-box good">
         <ul>
-          <li><b>先涨、再深跌、百公里外再反涨：</b>0–1 公里大多落在绿色区（比平时多），过了 <b>1–5 公里</b>掉入红色区，到 <b>20–50 公里</b>跌到谷底；100 公里以上在群体总比值上显著高于基线，但个体层扣除灾前伪事件基线后（见第 10 节），仅福岛呈现持续的超远距离个体净增长（+4.9 pp），其余地区不宜仅凭距离直接认定为避难。福岛是唯一连 0–1 公里都掉进红色区的地区。</li>
-          <li><b>薄弱环节集中在特定格点：</b>图 c 把 12 周压缩成“7 档距离 × 6 类场所”色块矩阵，红黄色块主要落在<b>宫城的交通（10–50 km，0.85）</b>和<b>福岛的办公/交通（5–50 km，0.84–0.88）</b>；京都整张表接近 1.00。</li>
-          <li>如果只看全距离合计，家门口涨的部分和 20–50 公里跌的部分会互相抵消；按距离拆开才能把“近距离空间适应”和“中长途受阻”两股相反的变化分开看清。</li>
+          <li><b>为何重构主结论——分类转换矩阵揭示原“郊区优势”来源（图 4A）：</b>在旧单中心划分中，“近郊/外围”曾表现出 +24.0% 的增幅。3×4 转换矩阵显示，原近郊 1,544 人中有 <b>57.5%（888 人，均值 32.7 网格）实为被误归为郊区的次级城市中心（+25.2%）</b>；其余 656 人留在真正近郊（+19.5%），同时原乡村中有 226 人（均值仅 4.2 网格，−20.9%）转入近郊，拉低新近郊均值至 +14.1% 并使真正乡村接近不变（−0.4%）。</li>
+          <li><b>零 CBD 坐标假设的纯功能密度检验一致：</b>仅按住宅 2 km 功能网格数量分级（≥25 / 10–24 / &lt;10，及 20/8、30/12 三套阈值），高密度区始终呈现最大掩蔽缺口（<b>+0.199</b>）与最强近距增幅（<b>+16.8%</b>），低密度区则无正增幅（−8.0%，缺口 +0.070）。</li>
         </ul>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/nm_ext_distance_function.png" target="_blank" rel="noopener"><img src="./figures/nm_ext_distance_function.png" loading="lazy" alt="距家距离与六类功能区联合分析：衰减曲线、转折点与色块矩阵"></a>
-        <p class="fig-cap">a：韧性 r(d) 随距家距离的变化；b：前 4 周由绿（高于平时）转红（低于平时）的转折点；c：五地区“7 档距离 × 6 类场所”韧性矩阵。</p>
-      </div>
-    </section>
-
-    <!-- PART 3 -->
-    <div class="part-banner" id="sec-drivers">
-      <h2>第三部分：影响因素拆解</h2>
-      <p>把地理距离、灾害强度、场所类型、平时活动密度与人群流动性放在一起比较，看哪些因素对韧性 r 和空间适应性 ρ<sub>local</sub> 影响最大。</p>
-    </div>
-
-    <section class="card">
-      <h3>5. 影响韧性（r）与空间适应性（ρ<sub>local</sub>）的因素拆解与层级验证审计</h3>
-      <div class="formula-box">
-        <p class="f-title">地区固定效应 OLS（地区内识别）与 分组交叉验证（LOCO / LORO）</p>
-        <div class="formula-line">y<sub>rcgb</sub>* = Σ<sub>k</sub> β<sub>k</sub> · x<sub>k</sub>* + γ<sub>r</sub> + ε &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; （显式控制府县固定效应 γ<sub>r</sub>，避免 N<sub>region</sub> = 5 带来的跨区伪重复）</div>
-        <p class="formula-note">说明：原始格点样本（n = 547 与 n = 90）共享相同的 5 个府县（震中距与震度仅 5 个独立取值），随机打乱的 5 折交叉验证存在严重的地区结构泄漏。方法学审计（图 14B）区分了三类验证：<b>按功能类留一（LOCO）</b>下模型仍保持稳健的折外预测力（Model 1 <i>R</i>² = 0.64，Model 2 <i>R</i>² = 0.83）；而<b>按府县留一（LORO，<i>N</i> = 5）</b>外推到未见府县时，由于仅 5 个府县且福岛呈现不同地区模式，跨府县外推 <i>R</i>² 显著下降（Model 1 为 0.12，Model 2 为 −0.54）。因此，本节仅将<b>府县内部结构变量</b>作为描述性关联参考，主文空间推断统一以第 12 节 5 km 空间分块自助法与区块固定效应为准。</p>
-      </div>
-      <div class="plain-box">
-        <ul>
-          <li><b>府县固定效应 OLS 下的稳健地区内关联（Model 1，n = 547，<i>R</i>² = 0.302）：</b>在完全控制府县差异后，<b>距家距离 log(dist)</b>（β = −0.293，<i>p</i> = 2.1×10<sup>−12</sup>）、<b>短活动范围人群</b>（β = −0.095，<i>p</i> = 0.033）与<b>刚需场所类型</b>（β = −0.076，<i>p</i> = 0.029）仍与韧性显著相关；而 LOCO 折外置换重要度同样以距家距离排在首位（Δ<i>R</i>² = 0.815）。</li>
-          <li><b>空间适应性 ρ<sub>local</sub> 的地区内识别（Model 2，n = 90，Region-FE <i>R</i>² = 0.752）：</b>控制府县固定效应后，<b>人群灾前活动范围</b>仍是决定 0–1 km 代偿强弱的最稳健因素——短活动范围组显著更低（β = −0.461，<i>p</i> = 4.2×10<sup>−11</sup>），长活动范围组显著更高（β = +0.313，<i>p</i> = 4.4×10<sup>−4</sup>）；<b>近距基线密度 log B<sub>near</sub></b> 保持显著正相关（β = +0.349，<i>p</i> = 0.022）。更进一步的个体级城市空间回归（<i>n</i> = 2,765，控制地区固定效应与观测覆盖度）见第 11 节。</li>
-        </ul>
+        <a href="./figures/fig15_p1_nature_cities_audit.png?v=20261221-p1" target="_blank" rel="noopener"><img src="./figures/fig15_p1_nature_cities_audit.png?v=20261221-p1" loading="lazy" alt="多中心与纯密度城市形态、空间推断、非重叠三分位与同人无条件联合比例"></a>
+        <p class="fig-cap">图 3（对应主文 Results 2–3）：A 多中心四层级与零 CBD 纯密度分级下的 0–1 km 活动增幅（5 km 空间分块自助法 95% CI）及掩蔽缺口；B 1/2/3 km 邻域半径敏感性与四种空间推断对比及残差 Moran's <i>I</i>；C 非重叠三窗口短/中/长活动范围三分位对比；D 同一用户同类功能背景“远降近升”无条件联合比例 <i>P</i>(Far↓ &amp; Near↑)。</p>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/fig5_nm_attribution.png" target="_blank" rel="noopener"><img src="./figures/fig5_nm_attribution.png" loading="lazy" alt="韧性与空间适应性的影响因素拆解图"></a>
-        <p class="fig-cap">左列：各因素的标准化回归方向与 95% 置信区间（红负绿正）；右列：重要度参考。关于随机 5 折泄漏与 LOCO/LORO 严格分组审计的对比结果，详见第 10 节图 14B。</p>
+        <a href="./figures/fig8_individual_proportions.png?v=20261220-ind1" target="_blank" rel="noopener"><img src="./figures/fig8_individual_proportions.png?v=20261220-ind1" loading="lazy" alt="五府县个人层活动半径收缩、四象限调整与常访网格保留率"></a>
+        <p class="fig-cap">图 3 补充：五府县全队列个人层空间调整比例（第 1 周活动半径收缩 &gt;30% 占比达 39.8%–41.2%；配对 4 周灾前普通窗口下“远降近升”净超额达岩手 +15.4 pp、宫城 +12.9 pp、福岛 +10.6 pp、千叶 +7.2 pp，京都 +0.5 pp 无差异）。脱敏个案轨迹见图 4 补充。</p>
       </div>
     </section>
 
-    <!-- PART 4: SEMI-PUBLIC CONTINUOUS SURFACE & GENERALIZABILITY -->
-    <div class="part-banner" id="sec-continuous" style="background:#f3eef9;border-left-color:#74549a;">
-      <h2>第四部分：连续距离–时间曲面拟合与跨国家灾害迁移</h2>
-      <p>在离散分档统计之上构建二维连续恢复曲面，还原核心韧性指标并输出精确的空间转折半径（本公开版本仅展示聚合拟合结果与特征，不公开拟合代码与具体函数解析式）。</p>
+    <!-- ================================================================= -->
+    <!-- RESULTS 3 -->
+    <!-- ================================================================= -->
+    <div class="part-banner" id="finding-3">
+      <h2>发现三（Results 3）：附近空间选择的关联取决于居民灾前活动范围与灾后阶段</h2>
+      <p>在精细灾害暴露控制、同一 5 km 空间区块内部固定效应、双普通对照窗口及 36 层精确分层匹配下，直接检验配对差值 Δβ = β<sub>Real</sub> − β<sub>Normal</sub>，揭示空间选择与居民行为之间的条件性关联。</p>
     </div>
 
     <section class="card">
-      <h3>6. 连续曲面拟合结果与离散指标对照</h3>
+      <h3>3.1 正式配对差值 Δβ、双普通窗口、14d/28d 阶段分化与 5 km 区块内部固定效应</h3>
       <div class="plain-box">
-        <p style="margin:0;">离散分档结果反映每个“距离档 × 周”格点的观测值；为刻画灾后“初期骤降、随后渐进恢复”的非对称连续演化，研究在 <b>0.5–70.7 公里</b>（前 6 个距离档）与 <b>灾后第 1–12 周</b> 范围内进一步建立了连续距离–时间曲面模型（100 公里以上的异地避难流动属于独立机制，保留离散统计）。出于研究阶段保密要求，以下仅公开聚合拟合曲面、精度验证与衍生特征，不包含模型源代码、具体函数形式与参数表。</p>
+        <p style="margin:0;">为避免“灾后显著、普通窗口不显著”误判为两者显著不同，我们在严格非重叠三窗口框架下同时构造两个普通对照窗口（<b>P1</b>：[-59,-46]→[-45,-32]→[-31,-18]；<b>P2</b>：[-52,-39]→[-38,-25]→[-24,-11]），控制精细灾害暴露（连续与分级海岸距、震中距、福岛核电站距离、灾前总活跃度与观测覆盖），用 <b>5 km 空间分块自助法（<i>B</i> = 500）</b>直接检验配对差值 Δβ = β<sub>Real</sub> − β<sub>Normal</sub>（<i>n</i> = 1,641，残差 Moran's <i>I</i> = 0.0153，<i>p</i> = 0.08）。</p>
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>地区（距震中）</th>
-              <th>韧性 <i>r</i>（离散 → 拟合）</th>
-              <th>扰动幅度 <i>α</i>（离散 → 拟合）</th>
-              <th>持续时长 <i>T</i><sub>90</sub>（离散 → 拟合）</th>
-              <th>空间适应性 <i>ρ</i><sub>local</sub>（离散 → 拟合）</th>
-              <th>连续转折半径 <i>d</i>*（前 4 周）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>宫城</b>（131 km）</td>
-              <td>0.911 → <b>0.938</b></td>
-              <td>−33.8% → <b>−31.2%</b></td>
-              <td>W4.5 → <b>W3.5</b></td>
-              <td>+8.9% → <b class="tag-good">+8.9%</b></td>
-              <td><b>中位数 3.19 km</b>（全 6 类位于 0.79–3.39 km）</td>
-            </tr>
-            <tr>
-              <td><b>福岛</b>（177 km）</td>
-              <td>0.887 → <b>0.906</b></td>
-              <td>−35.1% → <b>−33.8%</b></td>
-              <td>W4.8 → <b>W4.8</b></td>
-              <td>−3.5% → <b class="tag-warn">−2.1%</b></td>
-              <td class="tag-warn"><b>中位数 &lt;0.5–0.53 km</b>（商业/办公/交通 3 类左删失 &lt;0.5 km；医疗/教育/休闲 0.53–0.78 km）</td>
-            </tr>
-            <tr>
-              <td><b>岩手</b>（188 km）</td>
-              <td>0.946 → <b>0.954</b></td>
-              <td>−21.1% → <b>−23.4%</b></td>
-              <td>W2.8 → <b>W2.8</b></td>
-              <td>+10.3% → <b class="tag-good">+11.2%</b></td>
-              <td><b>中位数 2.65 km</b>（全 6 类位于 1.37–3.11 km）</td>
-            </tr>
-            <tr>
-              <td><b>千叶</b>（361 km）</td>
-              <td>0.984 → <b>0.983</b></td>
-              <td>−8.0% → <b>−6.7%</b></td>
-              <td>W1.5 → <b>W0.3</b></td>
-              <td>+7.8% → <b class="tag-good">+7.4%</b></td>
-              <td><b>中位数 7.46 km</b>（全 6 类位于 4.78–8.75 km）</td>
-            </tr>
-            <tr>
-              <td><b>京都</b>（693 km 对照）</td>
-              <td>0.984 → <b>0.992</b></td>
-              <td>−13.0%* → <b>−1.3%</b></td>
-              <td>W9.0* → <b>W0.0</b></td>
-              <td>+1.4% → <b>+1.9%</b></td>
-              <td><b>中位数 10.45 km</b>（2 类右删失 &gt;70.7 km；平滑曲线对单周脉冲不敏感）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
       <div class="plain-box good">
         <ul>
-          <li><b>跨模型与样本外表现稳健：</b>120 组连续模型（5 地区 × 6 场所 × 4 人群）中有 <b>119 / 120</b> 组在 5 折交叉验证中优于恒定基线（全部合格用户 <b>30 / 30</b> 全部优于基线），交叉验证偏差降低 <b>60.2%</b>，参考加权绝对误差仅 <b>0.0167</b>（约 1.67 个指数点）。</li>
-          <li><b>四项离散指标高精度还原：</b>空间适应性 <i>ρ</i><sub>local</sub> 相关系数达 <b>0.990</b>（MAE 0.80 pp）；10–20 km 韧性 <i>r</i> 相关系数 <b>0.980</b>（MAE 0.013）；东北三县扰动幅度 <i>α</i> 贴合第 1 周谷底（相关系数 <b>0.921</b>，MAE 2.7 pp）；东北 <i>T</i><sub>90</sub> 恢复周次相关系数 <b>0.931</b>。需说明的是，平滑曲面在京都压低了第 8 周黄金周单周回落幅度，这反映的是低频平滑对单周脉冲的钝化特性，将其作为敏感性对照而非假期效应的因果识别。</li>
-          <li><b>连续空间转折半径 <i>d</i>*（严格限定在支撑域 [0.5, 70.7] km 内，不外推）：</b>前 4 周由“近距高于基线”转为“中远距低于基线”的转折半径在千叶为中位数 <b>7.46 km</b>、宫城 <b>3.19 km</b>、岩手 <b>2.65 km</b>；而在福岛，商业、办公、交通 3 类在 0.5 km 支撑域下界处已低于基线（规范报告为<b>左删失 &lt;0.5 km</b>，不再以 0 km 参与平均），其余 3 类（医疗 0.54 km、教育 0.78 km、休闲 0.53 km）亦逼近下界，六类中位数落在 <b>&lt;0.5–0.53 km</b>。</li>
+          <li><b>灾后前两周（14 天急性期，W1–2）：</b>住宅 2 km 内功能选择丰度与近距离活动增长呈显著正向超额关联——对比 P1 得 Δβ = <b>+0.0450</b>（95% CI [+0.0024, +0.0904]，<i>p</i> = 0.040），对比 P2 得 Δβ = <b>+0.0465</b>（CI [+0.0070, +0.0860]，<i>p</i> = 0.020）；灾前活动范围 Δβ 达 <b>+0.0839 / +0.1041</b>（均 <i>p</i> = 0.002）。</li>
+          <li><b>扩展至四周（28 天，W1–4）及最严苛的同一 5 km 空间区块内部固定效应（<i>n</i> = 1,474，192 个区块）：</b>周边选择的线性主效应 Δβ 减弱至不显著（28d +0.0165，<i>p</i> = 0.416；同区块 FE +0.0583，<i>p</i> = 0.164），但<b>灾前活动范围 Δβ（+0.0384 至 +0.0562，<i>p</i> ≤ 0.032）与“周边选择 × 灾前活动范围”交互项 Δβ 在全部设定下均稳健为正</b>（28d <b>+0.0237</b>，<i>p</i> = 0.024；<b>同 5 km 区块内部 FE +0.0513</b>，CI [+0.0111, +0.0943]，<i>p</i> = 0.012）。</li>
+          <li><b>2011 灾前轨迹核验活跃网格子集与邻域尺度敏感性：</b>仅保留 2011 年 1–2 月已被 ≥3 名用户实际访问的 OSM 网格（覆盖三县 83.0%–91.6% 网格，排除 2011 年后新建空白区）后，交互项 Δβ（<b>+0.0240</b>，<i>p</i> = 0.044）与活动范围 Δβ（<b>+0.0562</b>，<i>p</i> = 0.004）保持不变；尺度检验显示，周边选择关联在 <b>2–3 km 服务腹地尺度</b>稳健，而在 1 km 趋于边际（<i>p</i> = 0.056）。</li>
+          <li><b>36 层精确分层匹配（<i>n</i> = 1,224，图 4C）：</b>在同一府县 × 海岸暴露带 × 福岛核电站距离带 × 灾前活动范围三分位 × 灾前活跃度三分位的 36 个精细层内，高周边选择组（≥26 网格/2km）较同层低选择组在灾后呈现显著更高的近距活动增长（14d +0.1362，<i>p</i> = 0.002；28d +0.0819，<i>p</i> = 0.002），两个普通窗口下无差异（P1 −0.0046，<i>p</i> = 0.924；P2 −0.0225，<i>p</i> = 0.264）；<b>配对超额（Real − Normal P1）达 14d +0.1408（<i>p</i> = 0.002）与 28d +0.0865（<i>p</i> = 0.004）</b>。</li>
         </ul>
       </div>
-
       <div class="fig-wrap">
-        <a href="./figures/fig6_continuous_surfaces.png?v=20261220-cont1" target="_blank" rel="noopener"><img src="./figures/fig6_continuous_surfaces.png?v=20261220-cont1" loading="lazy" alt="五地区连续距离-时间恢复曲面、离散点与连续曲线对比及空间转折半径图"></a>
-        <p class="fig-cap">a–e：五地区连续距离–时间恢复曲面（六类场所均值，实线为 1.00 代偿/受损分界线，虚线为 0.90 恢复阈值线）；f：宫城 10–20 km 离散观测值（含 95% 置信区间）与连续拟合曲线对照；g：宫城与福岛第 1 周（实线）和第 4 周（虚线）距家距离衰减剖面；h：各地区连续空间转折半径 <i>d</i>*（前 4 周均值穿过 1.0 的距离，各彩点为六类场所）。</p>
-      </div>
-
-      <div class="fig-wrap">
-        <a href="./figures/fig7_continuous_validation.png?v=20261220-cont1" target="_blank" rel="noopener"><img src="./figures/fig7_continuous_validation.png?v=20261220-cont1" loading="lazy" alt="连续曲面模型与离散指标的四项核心验证散点图"></a>
-        <p class="fig-cap">连续模型与离散统计的四项指标逐一对照：a 全部 6 个距离档（n = 180）的韧性 <i>r</i>；b 全部 6 个距离档的扰动幅度 <i>α</i>；c 10–20 km 扰动持续时长 <i>T</i><sub>90</sub>（紫色标注显示京都第 8 周黄金周假性波动被平滑滤除）；d 0–1 km 前 4 周空间适应性 <i>ρ</i><sub>local</sub>。</p>
+        <a href="./figures/fig16_p2_reviewer_revision.png?v=20261221-p2" target="_blank" rel="noopener"><img src="./figures/fig16_p2_reviewer_revision.png?v=20261221-p2" loading="lazy" alt="单中心到多中心分类转换矩阵、正式配对差值森林图、36层精确分层匹配及14天与28天双普通窗口对照"></a>
+        <p class="fig-cap">图 4（对应主文 Results 2–3）：A 单中心 → 多中心 3×4 分类转换矩阵；B 正式配对差值 Δβ = β<sub>Real</sub> − β<sub>Normal</sub> 森林图（覆盖双普通窗口 P1/P2、14d/28d、同一 5 km 区块内部固定效应及 2011 轨迹核验活跃网格子集）；C 36 个精细暴露 × 基线层内的高/低周边选择精确匹配差值及配对 Real − Normal 检验；D 14d vs 28d 窗口与双普通窗口原始系数对照。</p>
       </div>
     </section>
-
-    <section class="card" id="sec-generalize">
-      <h3>7. 向其他国家与多类型灾害的泛化迁移能力</h3>
-      <div class="plain-box">
-        <p style="margin:0 0 8px;">这套连续曲面建模与离散指标联合框架<b>不绑定日本特有的行政区划、单一运营商数据口径或东日本大地震专属参数</b>。模型输入仅需标准化后的灾前/灾后相对访问水平（同人群、同星期几对齐）、距家距离与开放地理场所标签，因此可以直接迁移（generalize）到其他国家与地区的突发性重大自然灾害场景，包括<b>强震、台风与飓风、极端洪涝、野火及区域性交通/电力中断</b>。</p>
-        <ul>
-          <li><b>在监测稀疏地区实现连续重建：</b>当灾区部分通信基站中断、某些距离档或单周样本量偏少时，连续曲面能够利用邻近距离与时段信息进行平滑插值，并自动过滤单周节假日或短期采集抖动。</li>
-          <li><b>建立跨国家、跨灾害的统一对比标尺：</b>不同国家的城市尺度与通勤半径差异很大，通过连续距离–时间曲面提取的<b>空间代偿半径 <i>d</i>*</b>、<b>扰动幅度 <i>α</i></b>、<b>连续恢复时长 <i>T</i><sub>90</sub></b> 与<b>韧性 <i>r</i></b>，可以在同一标准下横向比较不同国家、不同灾种的城市韧性与恢复模式。</li>
-          <li><b>支撑灾后早期应急决策与弱势群体识别：</b>在灾后前 1–2 周即可根据近远距曲线斜率与 <i>d</i>* 收缩幅度，快速识别“连家门口都丧失承接能力”的复合重灾区（类似福岛情形）、受损最集中的中长途出行廊道，以及缺乏就近替代空间的短活动范围人群，辅助医疗、物资与临时交通的优先投放。</li>
-          <li><b>迁移应用边界：</b>推广至其他国家或新发灾害时，需基于当地灾前常态出行基线重新标定模型参数；涉及跨省或超远距离（如 100 公里以上）的大规模避难撤离，则应作为独立外迁机制与日常活动恢复分开评估。</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- PART 5: INDIVIDUAL PROPORTIONS & DE-IDENTIFIED DAILY CASE STUDIES -->
-    <div class="part-banner" id="sec-individual" style="background:#fdf5ea;border-left-color:#cb7037;">
-      <h2>第五部分：个体轨迹变化比例与典型日常案例</h2>
-      <p>将群体汇总指标拆解至个体层面：量化五地区全量 49,044 名合格用户中发生近距空间代偿、远近同步受扰与活动半径收缩的人群占比，并通过脱敏后的典型一日轨迹直观呈现灾前灾后的功能区变化。</p>
-    </div>
 
     <section class="card">
-      <h3>8. 不同区域的个体轨迹变化比例</h3>
-      <div class="formula-box">
-        <p class="f-title">个体层面空间转移与几何半径变化口径</p>
-        <div class="formula-line">个体中远距维持比 R<sub>i, mid-long</sub> = O<sub>i, 5–50 km</sub> / B<sub>i, 5–50 km</sub> &nbsp;&nbsp;&nbsp;&nbsp; 个体活动半径比 = S<sub>i, post</sub> / S<sub>i, pre</sub></div>
-        <p class="formula-note">说明：基于全量 49,044 名合格用户（其中 27,089 人在灾后前 4 周具备中远距可比基线）按个人配对计算个体空间转移分类占比；同时从五地区各抽取 1,200 名合格用户（共 6,000 人）计算第 1 周个人日常最远距离中位数 S<sub>i</sub> 的收缩占比、日均功能多样性降幅及常访 500 m 空间网格保留率。</p>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>地区</th>
-              <th>近距代偿占比<br><small>（中远距下降且近距上升）</small></th>
-              <th>全域受扰占比<br><small>（中远距与近距同步下降）</small></th>
-              <th>近距（0–1 km）个体变化<br><small>上升 &gt;10% / 下降 &gt;10%</small></th>
-              <th>第 1 周活动半径收缩占比<br><small>下降 &gt;30%（&gt;50%）</small></th>
-              <th>第 1 周日均功能多样性<br><small>（类别数降幅）</small></th>
-              <th>常访网格保留率<br><small>（500 m，前 4 周）</small></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>宫城</b></td>
-              <td class="tag-good"><b>27.3%</b>（最高）</td>
-              <td>15.0%</td>
-              <td class="tag-good">48.6% vs 33.5%</td>
-              <td><b>41.2%</b>（32.2%）</td>
-              <td>−13.4%（5.21→4.51）</td>
-              <td>34.7%</td>
-            </tr>
-            <tr>
-              <td><b>福岛</b></td>
-              <td>21.8%</td>
-              <td class="tag-warn"><b>19.4%</b>（最高）</td>
-              <td class="tag-warn">40.9% vs <b>42.2%</b></td>
-              <td><b>40.2%</b>（31.7%）</td>
-              <td class="tag-warn"><b>−35.1%</b>（3.88→2.52）</td>
-              <td class="tag-warn"><b>33.0%</b>（最低）</td>
-            </tr>
-            <tr>
-              <td><b>岩手</b></td>
-              <td class="tag-good">23.7%</td>
-              <td>12.5%</td>
-              <td class="tag-good">47.8% vs 31.6%</td>
-              <td>39.8%（31.2%）</td>
-              <td>−17.2%（4.07→3.37）</td>
-              <td>37.3%</td>
-            </tr>
-            <tr>
-              <td><b>千叶</b></td>
-              <td>18.9%</td>
-              <td>11.5%</td>
-              <td class="tag-good">45.9% vs 29.9%</td>
-              <td>26.1%（19.8%）</td>
-              <td>−5.3%（4.69→4.44）</td>
-              <td>37.4%</td>
-            </tr>
-            <tr>
-              <td><b>京都</b></td>
-              <td>14.4%</td>
-              <td>11.8%</td>
-              <td>37.0% vs 32.9%</td>
-              <td>13.6%（8.4%）</td>
-              <td>−0.2%（5.04→5.03）</td>
-              <td><b>41.5%</b>（最高）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
+      <h3>3.2 人群分化与地区异质性：短活动范围组与福岛地区模式</h3>
       <div class="plain-box highlight">
         <ul>
-          <li><b>群体均值背后存在显著的个体分化：</b>灾后前 4 周，宫城有 <b>27.3%</b> 的个体呈现“中远距下降、近距上升”的近距空间代偿特征（接近京都常态基线 14.4% 的两倍），近半数个体（48.6%）的 0–1 km 近距活动明显上升；而福岛是<b>唯一近距活动下降占比（42.2%）超过上升占比（40.9%）</b>的地区，且远近同步受扰占比高达 <b>19.4%</b>（叠加中远距下降且近距无代偿的 14.8%，合计 <b>34.2%</b> 的个体未能实现近距替代）。</li>
-          <li><b>第 1 周重灾三县约四成个体活动半径显著收缩，福岛功能多样性折损最深：</b>第 1 周个体活动半径下降超过 30% 的人群占比在宫城、福岛、岩手均达 <b>39.8%–41.2%</b>（约三成个体下降过半），显著高于千叶（26.1%）与京都（13.6%）。同时福岛个体日均接触的功能区类别数在第 1 周骤降 <b>35.1%</b>，为岩手（17.2%）的 2 倍、宫城（13.4%）的 2.6 倍；且前 4 周活动半径扩张超过 30% 的个体占比以福岛最高（<b>24.8%</b>，与福岛不同于宫城/岩手的跨区外迁模式一致），常访 500 m 空间网格保留率亦为最低（33.0%）。</li>
-          <li><b>个体恢复进度与人群分化：</b>第 1 周维持个人灾前中远距活动 90% 以上的个体占比在福岛跌至 <b>29.2%</b>、宫城跌至 <b>34.6%</b>；至第 12 周宫城回升至 <b>57.7%</b>，而福岛仍停留在 <b>49.8%</b>。在东北三县内部，灾前短活动范围人群遭遇全域受扰的比例达 <b>24.7%</b>（为长活动范围人群 12.5% 的 <b>2.0 倍</b>），近距医疗访问下降占比（40.0%）高于上升占比（36.8%），而长活动范围人群则有 <b>52.3%</b> 呈现近距医疗访问上升。</li>
+          <li><b>灾前活动范围决定不同调整路径（图 5）：</b>灾前短活动范围组在 0–1 km 医疗功能背景中的基线占比高达 <b>38.1%</b>（为长活动范围组 16.2% 的 2.35 倍），住宅 2 km 内医疗功能网格密度亦更高（15.66 vs 8.78，1.78 倍）；但在灾后前四周，长活动范围组 0–1 km 医疗功能背景活动增长 <b>+15.8%</b>，而短活动范围组表现出较弱的近距离活动增长（医疗功能背景 <b>−2.8%</b>，全部功能类均值 −5.0%），总体维持率亦偏低（0.941 vs 0.971）。这从人群维度印证了“附近选择较多并不意味着所有人同样受益”。</li>
+          <li><b>福岛地区固定效应呈现显著负向差异：</b>在全部个体空间回归中，福岛地区固定效应稳定为负（−0.142 hrs/day，5 km 区块自助法 CI [−0.214, −0.080]，<i>p</i> = 0.002），与总体层面福岛 0–1 km 负增长（−3.5%）及 100+ km 净超额增长（+4.9 pp）一致，反映福岛在综合区域条件上呈现不同于宫城与岩手的恢复模式（具体暴露机制需结合外部辐射剂量与疏散边界资料另行验证）。</li>
         </ul>
       </div>
-
       <div class="fig-wrap">
-        <a href="./figures/fig8_individual_proportions.png?v=20261220-ind1" target="_blank" rel="noopener"><img src="./figures/fig8_individual_proportions.png?v=20261220-ind1" loading="lazy" alt="五地区个体轨迹变化比例、第1周半径收缩、逐周个体恢复占比与人群分化图"></a>
-        <p class="fig-cap">a：全量样本前 4 周个体空间转移分类占比；b：第 1 周个体活动半径下降 &gt;30%、&gt;50% 占比及日均功能多样性降幅；c：第 1–12 周维持个人灾前 5–50 km 活动 ≥90% 的个体占比曲线；d：东北三县短/中/长活动范围人群的全域受扰与近距医疗变化占比对比。</p>
+        <a href="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig4_nm_functional_and_equity.png?v=20261220-5reg" loading="lazy" alt="六类功能背景与短中长活动范围人群医疗功能背景对比"></a>
+        <p class="fig-cap">图 5：五地区六类功能背景网格韧性对比（a–c）与短/中/长三类活动范围人群在医疗功能背景下的灾前近距占比、近距调整与总体维持率对比（d–f）。</p>
       </div>
     </section>
 
-    <section class="card" id="sec-cases">
-      <h3>9. 典型居民灾前灾后一日生活轨迹（脱敏案例）</h3>
-      <div class="plain-box">
-        <p style="margin:0;">为直观呈现量化指标对应的真实日常，以下从原始高频轨迹（约 5 分钟一条）中选取 4 类具有代表性的个体，对比其<b>灾前典型工作日、灾后第 1 周、第 4 周与第 12 周</b>在 07:00–21:00 之间的距家距离与所经过的 500 m OSM 功能区序列。<b>严格去隐私化处理：</b>不包含任何用户编号、绝对经纬度或街道信息；所有空间坐标均以“家”为原点 (0, 0) 并做随机角度旋转。</p>
-      </div>
-
-      <div class="plain-box good">
-        <ul>
-          <li><b>案例 A · 宫城跨区通勤者（远退近补 → 恢复）：</b>灾前全天稳定在距家 <b>13.5 km</b> 外穿梭交通、商业、办公等 6 类功能区；灾后第 1 周跨区通勤完全中断，整天活动缩回距家 <b>1.8 km</b> 内（仅在社区周边交通与近距办公/商业网格短时停留）；第 4 周与第 12 周恢复至原 13.5 km 日常通勤路线。</li>
-          <li><b>案例 B · 福岛居民（复合冲击 → 百公里撤离）：</b>灾前日常稳定在距家 <b>8.6 km</b> 内经过医疗、商业、教育、办公等 6 类功能区；灾后第 1 周下午轨迹急剧拉远，撤离至距家 <b>114.3 km</b> 外；第 4 周与第 12 周逐步返乡并回到原 8.6 km 日常活动圈。</li>
-          <li><b>案例 C · 东北短活动范围居民（原近距 → 灾后继续收缩）：</b>灾前一整天活动本就集中在距家 <b>2.1 km</b> 以内（6 类功能区）；灾后第 1 周被压缩到仅距家 <b>0.2 km</b>、可及功能区从 6 类减至 4 类，未见近距活动扩张；第 4 周出现跨出远距离的外出，第 12 周回到 3.0 km 附近。</li>
-          <li><b>案例 D · 京都远场对照通勤者（常态未受扰）：</b>灾前（21.9 km）、第 1 周（24.5 km）、第 4 周（21.2 km）与第 12 周（26.8 km）保持高度一致的跨区通勤节奏与功能区序列，展示非灾区的日常基线形态。</li>
-        </ul>
-      </div>
-
-      <div class="fig-wrap">
-        <a href="./figures/fig9_daily_life_cases.png?v=20261220-ind1" target="_blank" rel="noopener"><img src="./figures/fig9_daily_life_cases.png?v=20261220-ind1" loading="lazy" alt="四类脱敏居民灾前、第1周、第4周、第12周相对空间轨迹与07:00-21:00功能区时间轴"></a>
-        <p class="fig-cap">左列：以家 (0, 0) 为原点并经随机旋转的脱敏二维活动轨迹（深灰为灾前、红为第 1 周、绿为第 12 周，虚线圆环标出距家公里数）；右列：对应四天 07:00–21:00 时间轴（下方彩条表示各时刻经过的 500 m OSM 功能区背景，上方折线表示距家距离变化）。</p>
-      </div>
-    </section>
-
-    <div class="part-banner" id="sec-validation" style="background:#eef5f2;border-left-color:#258574;">
-      <h2>第六部分：系统稳健性审计、方法学闭环与城市空间机制</h2>
-      <p>围绕审稿最关切的五项核心方法学风险——统计推断与口径敏感性、时空集聚型断电缺失、空间范围与功能标签敏感性、同口径灾前伪事件与天花板效应、以及城市内部梯度与个体同类场所替代——给出完整量化审计。</p>
+    <!-- ================================================================= -->
+    <!-- DISCUSSION -->
+    <!-- ================================================================= -->
+    <div class="part-banner good" id="discussion">
+      <h2>讨论与城市规划启示（Discussion）</h2>
+      <p>从“总量恢复”转向“总量 + 空间分布 + 人群差异”的三维城市韧性评估，并明确方法与数据的解释边界。</p>
     </div>
 
     <section class="card">
-      <h3>10. 统计推断、指标敏感性、个体伪事件、集聚断电回放与标签敏感性</h3>
+      <h3>核心启示与研究边界</h3>
+      <div class="plain-box">
+        <ul>
+          <li><b>1. 城市韧性评估不能只看总体移动量：</b>当宫城总体活动强度已回到 0.994 时，中远距离（10–20 km）活动仍低约 26%。若仅以城市级总体流量作为恢复判据，将低估跨区通勤、区域服务联结与部分居民群体的持续受阻。</li>
+          <li><b>2. 多中心结构与 2–3 km 附近空间选择是关键空间抓手：</b>次级城市中心在灾后呈现出最强的近距离活动承接（+25.2%），且 2–3 km 尺度的功能选择丰度在急性期及对原本依赖中远距离出行的居民中，与更显著的近距离活动调整相关。这提示城市防灾与日常规划应重视次级中心与 2–3 km 生活腹地的多功能配置。</li>
+          <li><b>3. 规划干预需区分不同出行能力人群：</b>附近功能网格密度较高并不自动转化为所有居民的同等适应能力——灾前活动范围原本就局限于近距的人群（常与低流动性约束重合）并未表现出同等近距增长，灾后应急保障需兼顾设施空间分布与弱流动性人群的定点可达性。</li>
+          <li><b>4. 严格的证据边界：</b>本研究建立的是<b>空间背景与灾后移动调整的关联</b>，而非因果识别或实际服务质量评估。受限于缺乏 2011 年同期官方设施开放状态、容量与就诊/消费微数据，以及实测海啸淹没与交通停运矢量边界，当前结果不能直接解读为“设施冗余保障了等量等质的服务恢复”，亦不将福岛地区固定效应直接归因于单一核事故暴露机制。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- METHODS & SUPPLEMENTARY MATERIALS (LOGICAL PROGRESSION S1-S5) -->
+    <!-- ================================================================= -->
+    <div class="part-banner supp" id="supplement">
+      <h2>方法与补充材料（Methods &amp; Supplementary Materials）</h2>
+      <p>以下按逻辑递进归档方法定义、全距离梯度与归因审计、系统稳健性检验、连续曲面拟合及跨国多灾种背景对照，供核查与补充参考。</p>
+    </div>
+
+    <!-- S1 -->
+    <section class="card" id="supp-s1">
+      <h3>S1. 核心指标定义、统一队列口径与截断/累计敏感性</h3>
+      <div class="formula-box">
+        <p class="f-title">周度维持率 <i>R<sub>t</sub></i> 与四维韧性指标</p>
+        <div class="formula-line">R<sub>t</sub> = O<sub>t</sub> / B<sub>t</sub> &nbsp;&nbsp;|&nbsp;&nbsp; r = (1/12) Σ<sub>t=1..12</sub> min(R<sub>t</sub>, 1) &nbsp;&nbsp;|&nbsp;&nbsp; R<sub>cum</sub> = (Σ<sub>t=1..12</sub> O<sub>t</sub>) / (Σ<sub>t=1..12</sub> B<sub>t</sub>)</div>
+        <div class="formula-line">α = (1 − R<sub>t<sub>min</sub></sub>) × 100% &nbsp;&nbsp;|&nbsp;&nbsp; T<sub>90</sub> = min{ t ≥ t<sub>min</sub> : R<sub>t</sub> ≥ 0.90 } &nbsp;&nbsp;|&nbsp;&nbsp; D<sub>90</sub> = T<sub>90</sub> − t<sub>min</sub> &nbsp;&nbsp;|&nbsp;&nbsp; ρ<sub>local</sub> = (O<sub>0–1km,W1–4</sub> / B<sub>0–1km,W1–4</sub> − 1) × 100%</div>
+        <p class="formula-note">说明：每周按相同星期几及共同有记录小时匹配计算灾后访问量 <i>O<sub>t</sub></i> 与灾前参考量 <i>B<sub>t</sub></i>。截断韧性 <i>r</i> 将单周恢复封顶于 1.0，与累计比 <i>R</i><sub>cum</sub> 在 30 组 10–20 km 序列上高度一致（Spearman <i>ρ</i> = 0.990，Pearson <i>r</i> = 0.996）。<i>T</i><sub>90</sub> 为首次达到 0.90 的灾后周序号，<i>D</i><sub>90</sub> = <i>T</i><sub>90</sub> − <i>t</i><sub>min</sub> 为自低谷起的恢复历时。</p>
+      </div>
+    </section>
+
+    <!-- S2 -->
+    <section class="card" id="supp-s2">
+      <h3>S2. 全 7 档距家距离梯度、府县内部结构归因与脱敏个体案例</h3>
+      <div class="plain-box">
+        <p style="margin:0;">在 0–1 km、1–5 km、5–10 km、10–20 km、20–50 km、50–100 km 与 100+ km 全部 7 档上，冲击呈现一致的“近距增长 → 1–5 km 转折 → 20–50 km 谷底（跌幅达 43.3%）”空间梯度；100+ km 扣除 4 周灾前普通窗口后仅福岛呈正净增（+4.9 pp）。层级交叉验证（图 7B）显示，由于仅含 5 个府县，跨府县留一（LORO）外推 <i>R</i>² 显著下降（0.12 / −0.54），而按功能类留一（LOCO）保持稳健（0.64 / 0.83），故归因仅限府县内部结构变量。</p>
+      </div>
+      <div class="fig-wrap">
+        <a href="./figures/fig5_nm_attribution.png?v=20261220-5reg" target="_blank" rel="noopener"><img src="./figures/fig5_nm_attribution.png?v=20261220-5reg" loading="lazy" alt="7档距家距离梯度与府县内部结构归因"></a>
+        <p class="fig-cap">附图 S1：五府县 7 档距家距离维持率热图与距离曲线（上）及特征重要性与府县内部结构关联参考（下；严格层级 CV 审计见附图 S3B）。</p>
+      </div>
+      <div class="fig-wrap">
+        <a href="./figures/fig9_daily_life_cases.png?v=20261220-ind1" target="_blank" rel="noopener"><img src="./figures/fig9_daily_life_cases.png?v=20261220-ind1" loading="lazy" alt="四类脱敏居民灾前与灾后第1、4、12周相对空间轨迹与功能背景时间轴"></a>
+        <p class="fig-cap">附图 S2（脱敏个体示意案例）：经原点平移与随机旋转脱敏后的四类典型个体轨迹及 07:00–21:00 功能背景时间轴（含东北长活动范围居民收缩、福岛跨区外迁、短活动范围居民继续收缩及京都常态对照）。</p>
+      </div>
+    </section>
+
+    <!-- S3 -->
+    <section class="card" id="supp-s3">
+      <h3>S3. 系统稳健性审计：推断核查、时空集聚型断电回放与标签/分类敏感性</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>审计维度</th>
+              <th>审计模块</th>
               <th>检验设计与样本规模</th>
               <th>核心量化结果</th>
-              <th>严谨边界与结论</th>
+              <th>边界与结论</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>10A. 聚类 Bootstrap 与多重检验</b></td>
-              <td>全队列 49,044 名用户，用户级聚类重抽样 B = 1,000 次；95% 区间取经验分位数，对 20 项预设地区/功能/人群对比同步计算经验置换下界 <i>p</i><sub>emp</sub>（≥0.001）与基于 Bootstrap SE 的正态近似 Wald <i>z</i> 检验 <i>p</i><sub>wald</sub>，再行 BH-FDR 校正</td>
-              <td>宫城 vs 福岛 <i>ρ</i><sub>local</sub> 差 <b>+11.75 pp</b>（<i>p</i><sub>emp</sub> = 0.001，Wald <i>q</i> = 1.35×10<sup>−13</sup>）；医疗 vs 交通 <i>r</i> 差 <b>+0.056</b>（<i>p</i><sub>emp</sub> = 0.001，Wald <i>q</i> = 6.4×10<sup>−7</sup>）；远距 vs 短距 0–1 km 医疗 <i>ρ</i><sub>local</sub> 差 <b>+24.61 pp</b>（<i>p</i><sub>emp</sub> = 0.001，Wald <i>q</i> = 2.1×10<sup>−36</sup>）；宫城 vs 福岛 10–20 km <i>r</i> 与 <i>α</i> 无显著差异（<i>q</i> = 0.19, 0.59）</td>
-              <td class="tag-good">18/20 项对比通过 FDR 校正（注：用户级重抽样不自动消除共享冲击与空间依赖，主文城市机制推断统一以第 12 节 5 km 空间分块自助法与区块固定效应为准）</td>
+              <td><b>S3A. 聚类 Bootstrap 与多重检验</b></td>
+              <td>全队列 49,044 名用户，用户级聚类重抽样 <i>B</i> = 1,000 次；95% 区间取经验分位数，对 20 项预设对比同步报告经验下界 <i>p</i><sub>emp</sub>（≥0.001）与基于 Bootstrap SE 的正态近似 Wald <i>q</i> 值（BH-FDR）</td>
+              <td>宫城 vs 福岛 <i>ρ</i><sub>local</sub> 差 <b>+11.75 pp</b>（<i>p</i><sub>emp</sub> = 0.001，Wald <i>q</i> = 1.35×10<sup>−13</sup>）；医疗 vs 交通 <i>r</i> 差 <b>+0.056</b>（<i>q</i> = 6.4×10<sup>−7</sup>）；远距 vs 短距 0–1 km 医疗差 <b>+24.61 pp</b>（<i>q</i> = 2.1×10<sup>−36</sup>）</td>
+              <td class="tag-good">18/20 项通过 FDR 校正（用户级重抽样不自动消除共享冲击，主文空间推断以 5 km 空间分块自助法为准）</td>
             </tr>
             <tr>
-              <td><b>10B. 指标定义敏感性与层级 CV 审计</b></td>
-              <td>30 组 10–20 km 序列对比截断 <i>r</i> 与累计比 <i>R</i><sub>cum</sub>；归因模型对比随机 5 折、LOCO、LORO 与府县 FE OLS</td>
-              <td><i>r</i> 与 <i>R</i><sub>cum</sub> 高度一致（Spearman <i>ρ</i> = <b>0.990</b>，五地区排序完全相同）；LOCO 折外 <i>R</i>² 保持 <b>0.64 / 0.83</b>，但 LORO 跨府县外推降至 <b>0.12 / −0.54</b>；府县 FE OLS 证实距家距离（β = −0.293）与人群活动范围（β = −0.461 / +0.313）在府县内部稳健</td>
-              <td class="tag-good">核心排序不依赖截断定义；归因严格限定于府县内部结构变量，避免 <i>N</i> = 5 跨区过拟合</td>
+              <td><b>S3B. 个人层四象限普通窗口对照</b></td>
+              <td>五府县 <i>n</i> = 5,000 对同一批用户对比真实灾后（W1–4）与对称 4 周普通窗口（[-31,-4] vs [-59,-32]），<i>B</i> = 500</td>
+              <td>常态普通窗口“远降近升”约 <b>6.5%–7.8%</b>；灾后净超额达岩手 <b>+15.4 pp</b>、宫城 <b>+12.9 pp</b>、福岛 <b>+10.6 pp</b>、千叶 <b>+7.2 pp</b>（均 <i>p</i> &lt; 0.001），京都 <b>+0.5 pp</b>（<i>p</i> = 0.664）</td>
+              <td class="tag-good">个体近距调整显著超出常态波动；100+ km 仅福岛净增 +4.9 pp</td>
             </tr>
             <tr>
-              <td><b>10C. 个人层四象限与 100+ km 灾前伪事件</b></td>
-              <td>五府县 <i>n</i> = 5,000 对同一批用户对比真实灾后（W1–4）与对称 4 周灾前伪事件（[-31, -4] vs [-59, -32]），B = 500 聚类 Bootstrap</td>
-              <td>“远降近升”个体比例在灾前常态伪事件下约 <b>6.5%–7.8%</b>，灾后净超额达宫城 <b>+12.9 pp</b>、岩手 <b>+15.4 pp</b>、福岛 <b>+10.6 pp</b>、千叶 <b>+7.2 pp</b>（均 <i>p</i> &lt; 0.001），京都为 <b>+0.5 pp</b>（<i>p</i> = 0.664）；100+ km 增幅扣除伪事件后<b>仅福岛呈正净增 +4.9 pp</b></td>
-              <td class="tag-good">个体近距代偿显著超出常态波动；100+ km 仅在福岛表现为超基线远迁，其余地区不宜统称避难</td>
+              <td><b>S3C. 时空集聚型断电回放</b></td>
+              <td>五府县 <i>n</i> = 5,000 配对回放：随机降采样、连续时段块断电、空间集聚断电（&gt;5 km 丢点权重 3×）</td>
+              <td>第 1 周 10–20 km 实测跌幅（宫城 49.2%、福岛 50.6%、岩手 41.8%）均高于连续时段块（37.4%、43.4%、32.3%）与空间集聚回放（32.5%、42.8%、31.4%）；三种缺失模型对 0–1 km 均呈负偏（0.82–0.90）</td>
+              <td class="tag-good">集聚断电可解释部分中远距跌幅，但仍留有显著真实行为缺口，且无法制造正向近距增长</td>
             </tr>
             <tr>
-              <td><b>10D. 时空集聚型断电回放</b></td>
-              <td>五府县 <i>n</i> = 5,000 配对回放：对比随机降采样、<b>连续时段块断电</b>、<b>空间集聚断电（&gt;5 km 丢点权重 3×）</b></td>
-              <td>第 1 周 10–20 km 跌幅：实测宫城 <b>49.2%</b>、福岛 <b>50.6%</b>、岩手 <b>41.8%</b>，高于连续时段块回放（37.4%、43.4%、32.3%）与空间集聚回放（32.5%、42.8%、31.4%）；且三种缺失模型对 0–1 km 的偏差均为负（0.82–0.90），无法人为制造正向近距代偿</td>
-              <td class="tag-good">时空集聚型断电可解释部分中远距跌幅，但仍留有显著真实行为缺口，且不可能是近距代偿的伪影</td>
-            </tr>
-            <tr>
-              <td><b>10E. 空间范围与功能标签敏感性分析</b></td>
-              <td>东北三县 <i>n</i> = 4,500 按距太平洋海岸 10 km 拆分内陆子样本，并检验互斥纯功能 500 m 网格</td>
-              <td>仅看距海岸 &gt;10 km 内陆子样本（占比 59%–89%），教育（0.925）与医疗（0.920）仍高于办公（0.917）与交通（0.891）；互斥纯网格下分化扩大至纯教育 <b>0.956</b>、纯医疗 <b>0.942</b> vs 纯交通 <b>0.890</b></td>
-              <td class="tag-good">结论不受沿海海啸区主导或 500 m 多功能标签混叠影响（注：本项为空间与标签敏感性检验，不等同于 2011 年同期设施名录核验）</td>
-            </tr>
-            <tr>
-              <td><b>10F. 建成环境密度与高受扰反差</b></td>
-              <td>五府县 <i>n</i> = 5,000 个人住宅 2 km 内医疗/功能网格密度关联 + 2010 日本人口普查背景</td>
-              <td>东北短活动范围群体住宅 2 km 内医疗网格均值达 <b>15.66 个</b>，为长活动范围群体（8.78 个）的 <b>1.78 倍</b>（<i>p</i> = 1.55×10<sup>−41</sup>），但灾后全域受扰比例反而高 <b>2.0 倍</b>（24.7% vs 12.5%）</td>
-              <td class="tag-warn">揭示“高设施密度–高受扰反差”经验现象；该现象提示个体出行约束假说，但与设施开放状态、容量及年龄结构的分离仍需同期微数据进一步验证</td>
+              <td><b>S3D. 空间范围与功能标签敏感性</b></td>
+              <td>东北三县 <i>n</i> = 4,500 拆分距海岸 &gt;10 km 内陆子样本（占比 59%–89%）并检验互斥纯功能 500 m 网格</td>
+              <td>内陆子样本与互斥纯功能网格（纯教育 0.956、纯医疗 0.942 vs 纯交通 0.890）下功能分化不变；2011 灾前轨迹核验活跃网格占比达 83.0%–91.6%</td>
+              <td class="tag-good">不受沿海海啸区主导或 500 m 多功能标签混叠影响（不等同于 2011 官方设施名录核验）</td>
             </tr>
           </tbody>
         </table>
       </div>
-
       <div class="fig-wrap">
-        <a href="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" loading="lazy" alt="方法学审计四联图：指标敏感性、层级CV审计、个体伪事件与时空集聚型断电回放"></a>
-        <p class="fig-cap">图 14：方法学审计四联图。A：10–20 km 截断韧性 <i>r</i> 与累计比 <i>R</i><sub>cum</sub> 一致性（Spearman <i>ρ</i> = 0.990）；B：归因模型随机 5 折（存在泄漏）与 LOCO、LORO 及府县固定效应 OLS 的严格对照；C：个体层“远降近升”近距代偿在真实灾后（W1–4）与对称 4 周灾前伪事件下的配对对比及 95% 聚类置信区间；D：东北三县第 1 周 10–20 km 跌幅在实测与三种断电缺失回放（随机、连续时段块、空间集聚）下的对照。</p>
+        <a href="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig14_p0_methodological_audit.png?v=20261221-p0" loading="lazy" alt="方法学审计四联图：指标敏感性、层级CV、个体伪事件与时空集聚型断电回放"></a>
+        <p class="fig-cap">附图 S3：A 截断韧性 <i>r</i> 与累计比 <i>R</i><sub>cum</sub> 一致性；B 随机 5 折、LOCO、LORO 与府县 FE OLS 对照；C 个体层“远降近升”真实灾后 vs 4 周普通窗口；D 第 1 周 10–20 km 实测跌幅与三种断电缺失回放对照。</p>
       </div>
-
       <div class="fig-wrap">
-        <a href="./figures/fig10_robustness_validation.png?v=20261221-val1" target="_blank" rel="noopener"><img src="./figures/fig10_robustness_validation.png?v=20261221-val1" loading="lazy" alt="全队列聚类Bootstrap森林图、断电回放、内陆与纯网格敏感性及设施密度反差"></a>
-        <p class="fig-cap">图 10：A 全队列聚类 Bootstrap 95% 置信区间与 BH-FDR 显著性；B 配对降采样回放活动半径收缩对照；C 距海岸 &gt;10 km 内陆子样本与互斥纯功能网格敏感性；D 东北三县三类人群住宅 2 km 医疗与功能网格密度对比。</p>
+        <a href="./figures/fig10_robustness_validation.png?v=20261221-val1" target="_blank" rel="noopener"><img src="./figures/fig10_robustness_validation.png?v=20261221-val1" loading="lazy" alt="聚类Bootstrap森林图、断电半径回放、内陆与纯网格敏感性及住宅周边密度分布"></a>
+        <p class="fig-cap">附图 S4：A 全队列聚类 Bootstrap 95% 区间；B 配对降采样回放活动半径对照；C 距海岸 &gt;10 km 内陆与互斥纯功能网格敏感性；D 东北三县三类活动范围人群住宅 2 km 功能网格密度分布。</p>
+      </div>
+      <div class="fig-wrap">
+        <a href="./figures/fig13_phase2_urban_spatial.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig13_phase2_urban_spatial.png?v=20261221-p0" loading="lazy" alt="旧单中心划分敏感性对照、条件比例与基础28天回归"></a>
+        <p class="fig-cap">附图 S5（旧单中心基线敏感性对照）：旧单中心城市核心–近郊–乡村梯度（A，与多中心转换关系见正文图 4A）、宫城与岩手条件比例 <i>P</i>(Near↑ | Far↓)（B）及基础 28 天空间回归对照（C）。</p>
       </div>
     </section>
 
-    <section class="card" id="sec-phase1">
-      <h3>11. 同口径全距离 vs. 分距离掩蔽审计与天花板效应排除</h3>
+    <!-- S4 -->
+    <section class="card" id="supp-s4">
+      <h3>S4. 连续距离–时间曲面聚合结果（补充参考）</h3>
       <div class="plain-box">
-        <p style="margin:0;">为排除“整体看似恢复、分距离仍有缺口”系样本切换或二值“至少访问一次”上限饱和（ceiling effect）所致，我们在<b>完全相同的统一用户队列与有效日期</b>上，同步对比三种口径：<b>Est-A</b>（共同小时匹配日命中概率）、<b>Est-B</b>（直接二值访问日）与 <b>Est-C</b>（活跃小时访问强度，无二值 1.0 上限饱和），并全部运行对称 4 周灾前伪事件对照与 500 m / 1,000 m 空间尺度检验。</p>
-      </div>
-      <div class="plain-box good">
-        <ul>
-          <li><b>无上限饱和的访问强度口径（Est-C）下掩蔽缺口反而更大：</b>在统一队列下，宫城灾后前 4 周全距离活跃小时比值已达 <b>0.994</b>（接近 1.0），而 10–20 km 仍停留在 <b>0.740</b>，掩蔽缺口达 <b>+0.254</b>（扣除灾前伪事件后的净超额掩蔽为 <b>+0.297</b>）；Est-A 下对应净超额掩蔽为 <b>+0.244</b>，岩手与福岛亦分别保持 <b>+0.129</b> 与 <b>+0.104</b> 的正净超额，而千叶（+0.015）与京都（+0.027）接近零。</li>
-          <li><b>观测稳定性与空间尺度稳健：</b>将队列进一步收紧至观测覆盖极稳定的子队列（≥16 匹配日）或将功能网格从 500 m 聚合至 1,000 m，五地区 10–20 km 的受损梯度（宫城 0.77–0.79、福岛 0.81–0.84、岩手 0.84–0.89、千叶 0.94–0.98、京都 1.02–1.03）保持不变。</li>
-        </ul>
+        <p style="margin:0;">将离散距离分档与周度曲线平滑拟合为连续恢复曲面（仅作可视化与补充参考，不作为主文核心结论）。规范处理左删失边界（最小观测距离 0.5 km，杜绝区间外推）后，东北三县在宫城与岩手的涨跌临界半径位于约 1–3 km 区间，而福岛在 3/6 类功能背景中低于最小观测距离 0.5 km（即全距离均偏低）。</p>
       </div>
       <div class="fig-wrap">
-        <a href="./figures/fig12_phase1_common_audit.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig12_phase1_common_audit.png?v=20261221-p0" loading="lazy" alt="同口径样本、天花板效应排除、灾前伪事件与空间尺度敏感性审计图"></a>
-        <p class="fig-cap">图 12：A 统一队列下全距离与 10–20 km 在 Est-A（匹配概率）与 Est-C（无饱和活跃小时）下的对比；B 扣除灾前伪事件后的全距离–分距离净掩蔽缺口（含 95% 置信区间）；C 0–1 km 近距代偿在真实灾后与灾前伪事件下的对比；D 稳定覆盖子队列（≥16 天）与 1,000 m 网格尺度敏感性。</p>
+        <a href="./figures/fig6_continuous_surfaces.png?v=20261220-cont1" target="_blank" rel="noopener"><img src="./figures/fig6_continuous_surfaces.png?v=20261220-cont1" loading="lazy" alt="五府县连续距离-时间恢复曲面可视化"></a>
+        <p class="fig-cap">附图 S6：五地区连续距离–时间恢复曲面聚合可视化（不含具体解析函数系数）。</p>
       </div>
     </section>
 
-    <section class="card" id="sec-urban">
-      <h3>12. 城市内部空间结构机制：多中心格局、配对差值检验与精细暴露匹配</h3>
+    <!-- S5 -->
+    <section class="card" id="supp-s5">
+      <h3>S5. 跨国多灾种方向性背景对照（补充背景）</h3>
       <div class="plain-box">
-        <p style="margin:0;">将府县级汇总下沉至东北三县统一队列（<i>n</i> = 2,789）的城市内部空间结构，并在证据解释上严格区分<b>空间背景网格（当前 OSM 标签）</b>、<b>2011 年实际设施可用性与开放状态</b>及<b>居民移动行为调整</b>三个环节：本研究定位于<b>“空间背景与灾后移动调整的关联”</b>，不直接等同于设施冗余保障服务恢复。下文以<b>多中心四层级划分</b>为主结论（旧单中心划分作分类转换敏感性对照），并补做正式配对差值检验 Δβ = β<sub>Real</sub> − β<sub>Normal</sub>、双普通窗口、14d/28d 窗口长度检验、5 km 空间区块内部固定效应及 36 层精确暴露匹配。</p>
+        <p style="margin:0;">以下 2012 年美国纽约桑迪飓风（3,598.9 万条黄色出租车行程）与 2024 年美国飓风（Helene / Milton 县级 POI 流量）仅作<b>补充方向性背景对照</b>，而非“严格同口径机制验证”——三套数据在传感器与空间口径上存在结构性差异（个人距家距离 vs 出租车行程距离 vs 县内流量）。在相同 6 周周度窗口与 10–20 km / 0–1 km 距离档下，可见“短距较早回稳、长距滞后”的方向性参照。</p>
       </div>
-      <div class="plain-box good">
-        <ul>
-          <li><b>主结论重构——次级城市中心承载最强的近距调整与掩蔽缺口（附单中心 → 多中心转换矩阵）：</b>显式拆分东北次级城市中心（石卷、大崎、一关、北上、会津若松等）后，<b>次级城市中心（<i>n</i> = 888）</b>的 0–1 km 活跃小时增幅最高（<b>+25.2%</b>，5 km 空间分块自助法 95% CI [+16.8%, +35.6%]）且全距离–10–20 km 掩蔽缺口最大（<b>+0.193</b>），主核心（<i>n</i> = 735，+8.9%，缺口 +0.183）与真正近郊（<i>n</i> = 882，+14.1%，缺口 +0.062）次之，远郊乡村（<i>n</i> = 284，−0.4%）接近零。<b>分类转换矩阵（图 16A）揭示结论变化来源：</b>旧单中心划分中看似“近郊/外围 +24.0%”的 1,544 人，有 <b>57.5%（888 人，均值 32.7 网格）实为被误归为郊区的次级城市中心（+25.2%）</b>；其余 656 人留在真正近郊（+19.5%），同时原乡村中有 226 人（均值仅 4.2 网格，−20.9%）转入近郊，拉低新近郊均值并使真正乡村趋近于零。采用零 CBD 坐标假设的纯功能网格密度分级（3 套阈值）亦呈现一致梯度（高密度 +16.8%、缺口 +0.199 vs 低密度 −8.0%、缺口 +0.070）。</li>
-          <li><b>同一用户同类功能背景的“远降近升”空间调整（并报无条件联合比例与条件比例）：</b>在配对共同合格队列上，灾后 W1–4 无条件联合比例 <i>P</i>(Far↓ &amp; Near↑) 在商业（<b>26.6% vs 伪事件 12.6%，净超额 +14.0 pp</b>，5 km CI [+11.7, +16.2]）、休闲（<b>+11.8 pp</b>）、办公（<b>+11.5 pp</b>）、医疗（<b>+11.2 pp</b>）与教育（<b>+10.9 pp</b>）均显著高出灾前常态。<b>交通功能背景呈现出不同的调整模式：</b>其无条件联合比例仅微增（<b>9.6% vs 6.4%，+3.3 pp</b>），而条件比例 <i>P</i>(Near↑ | Far↓) 基本不变（<b>15.5% vs 16.0%</b>）——两者分母不同，联合比例的小幅上升主要由灾后中远距交通活动下降人群比例本身扩大驱动，条件在下降者内部并未见额外近距增长；其具体原因仍需结合 2011 年交通运行与停运资料验证。</li>
-          <li><b>正式配对差值 Δβ = β<sub>Real</sub> − β<sub>Normal</sub>、双普通窗口、14d/28d 窗口敏感性与 5 km 区块固定效应（<i>n</i> = 1,641）：</b>在严格非重叠三窗口框架下同时构造两个普通对照窗口（P1：学习 [-59, -46] → 参考 [-45, -32] → 评估 [-31, -18]；P2：学习 [-52, -39] → 参考 [-38, -25] → 评估 [-24, -11]），控制精细灾害暴露（连续及分级海岸距、震中距、福岛核电站距离与灾前总活跃度），以 5 km 空间分块自助法（<i>B</i> = 500）直接检验配对差值 Δβ（图 16B、D）：
-            <br>（1）<b>14 天急性期（W1–2）：</b>周边 2 km 选择丰度 Δβ 在对比 P1（<b>+0.0450</b>，CI [+0.0024, +0.0904]，<i>p</i> = 0.040）与 P2（<b>+0.0465</b>，CI [+0.0070, +0.0860]，<i>p</i> = 0.020）下均显著为正；灾前活动范围 Δβ 达 <b>+0.0839 / +0.1041</b>（均 <i>p</i> = 0.002）。
-            <br>（2）<b>28 天窗口、5 km 空间区块内部固定效应（<i>n</i> = 1,474，192 个区块）与 2011 灾前轨迹核验活跃网格子集（仅保留 2011 年 1–2 月已有 ≥3 名用户访问的 OSM 网格，覆盖三县 83.0%–91.6% 网格）：</b>周边选择线性主效应的 Δβ 减弱至不显著（28d +0.0165，<i>p</i> = 0.416；区块 FE +0.0583，<i>p</i> = 0.164；2011 核验子集 +0.0181，<i>p</i> = 0.316），但<b>灾前活动范围 Δβ（+0.0384 至 +0.0562，<i>p</i> ≤ 0.032）与“周边选择 × 灾前活动范围”交互项 Δβ 在全部设定下均显著为正</b>（28d <b>+0.0237</b>，<i>p</i> = 0.024；<b>同 5 km 区块内部 FE +0.0513</b>，CI [+0.0111, +0.0943]，<i>p</i> = 0.012；2011 核验子集 <b>+0.0240</b>，<i>p</i> = 0.044）。这表明在控制精细暴露乃至同一 5 km 街区冲击后，周边空间选择的净超额关联在全月尺度主要体现为对中远距出行人群的交互放大效应。注：轨迹核验子集排除了 2011 年后新建空白网格，但仍不等同于 2011 年官方设施名录与灾后开放状态核验。</li>
-          <li><b>精确分层匹配实质检验（36 个相同暴露 × 基线层，<i>n</i> = 1,224，图 16C）：</b>在同一府县 × 海岸暴露带 × 福岛核电站距离带 × 灾前活动范围三分位 × 灾前总活跃度三分位的 36 个精细层内，直接比较周边 2 km 功能选择较多（≥26 网格）与较少（&lt;26 网格）的居民：灾后高选择组近距活动增量显著更高（14d <b>+0.1362 hrs/day</b>，<i>p</i> = 0.002；28d <b>+0.0819</b>，<i>p</i> = 0.002），而两个普通窗口下高/低选择组无差异（P1 −0.0046，<i>p</i> = 0.924；P2 −0.0225，<i>p</i> = 0.264）；<b>正式配对差值（Real − Normal P1）在 14d（+0.1408，CI [+0.0690, +0.2349]，<i>p</i> = 0.002）与 28d（+0.0865，CI [+0.0240, +0.1723]，<i>p</i> = 0.004）均高度显著</b>。</li>
-        </ul>
-      </div>
-      <div class="fig-wrap">
-        <a href="./figures/fig16_p2_reviewer_revision.png?v=20261221-p2" target="_blank" rel="noopener"><img src="./figures/fig16_p2_reviewer_revision.png?v=20261221-p2" loading="lazy" alt="P2 审稿修订四联图：单中心到多中心分类转换矩阵、正式配对差值森林图、36层精确分层匹配及14天与28天双普通窗口对照"></a>
-        <p class="fig-cap">图 16：城市空间机制深化审计四联图。A 单中心 → 多中心 3×4 分类转换矩阵（各格用户数、占原分类比例及 0–1 km Est-C 增幅）；B 正式配对差值 Δβ = β<sub>Real</sub> − β<sub>Normal</sub> 森林图（5 km 空间分块自助法 95% CI，覆盖双普通窗口 P1/P2、14d/28d、5 km 区块内部固定效应及 2011 灾前轨迹核验活跃网格子集）；C 36 个精细暴露 × 基线层内的高/低周边选择精确匹配差值及配对 Real − Normal 检验；D 14d vs 28d 窗口与双普通窗口原始系数对照。</p>
-      </div>
-      <div class="fig-wrap">
-        <a href="./figures/fig15_p1_nature_cities_audit.png?v=20261221-p1" target="_blank" rel="noopener"><img src="./figures/fig15_p1_nature_cities_audit.png?v=20261221-p1" loading="lazy" alt="P1 城市空间与方法学审计四联图：多中心与纯密度稳健性、空间依赖推断与邻域尺度、严格非重叠三窗口RTM伪事件及无条件联合分布"></a>
-        <p class="fig-cap">图 15：多中心四层级与纯密度分级梯度（A）、1/2/3 km 邻域半径敏感性与四种空间推断对比及残差 Moran's <i>I</i>（B）、非重叠三窗口三分位增幅对照（C）以及同人同类无条件联合比例 <i>P</i>(Far↓ &amp; Near↑)（D）。</p>
-      </div>
-      <div class="fig-wrap">
-        <a href="./figures/fig13_phase2_urban_spatial.png?v=20261221-p0" target="_blank" rel="noopener"><img src="./figures/fig13_phase2_urban_spatial.png?v=20261221-p0" loading="lazy" alt="旧单中心基线敏感性对照、条件比例与基础回归图"></a>
-        <p class="fig-cap">图 13（敏感性对照）：旧单中心城市核心–近郊–乡村基线划分（A，转换关系见图 16A）、宫城与岩手条件比例 <i>P</i>(Near↑ | Far↓)（B）及全队列 28 天基础回归对照（C）。</p>
-      </div>
-    </section>
-
-    <div class="part-banner ext" id="sec-external">
-      <h2>第七部分：跨国多灾种方向性背景对照（补充背景）</h2>
-      <p>以下美国 2012 纽约桑迪飓风与 2024 年飓风案例仅作为<b>补充方向性背景对照</b>，而非“严格同口径机制验证”——三套数据在传感器与空间口径上存在结构性差异（个人距家距离 vs 出租车行程距离 vs 县内流量），下文在 6 周周度窗口下展示其方向性参照。</p>
-    </div>
-
-    <section class="card">
-      <h3>13. 跨国多灾种补充背景：2012 美国纽约桑迪飓风与 2024 年美国飓风</h3>
-      <div class="plain-box">
-        <p style="margin:0;">需明确指出数据源的结构性差异：日本数据为<b>个人 GPS 距家距离功能背景活动比</b>，纽约桑迪（3,598.9 万条出租车行程）为<b>单次出行行程距离流量比</b>，2024 年美国飓风（Helene / Milton）为<b>县级 POI 汇总流量（不含距离分档）</b>。三者不可称为严格同口径机制验证，故统一作为补充背景材料，在 6 周周度窗口（W1–W6）与 10–20 km / 0–1 km 距离档下仅观察“短距较早回稳、长距滞后”的方向性参照，并撤除早期跨口径倍数比较。</p>
-      </div>
-
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>灾害与区域（10–20 km 同口径）</th>
+              <th>灾害与区域（6 周 10–20 km 参照）</th>
               <th>传感器与距离口径</th>
               <th>6 周截断韧性 <i>r</i><sub>6w</sub>（累计比）</th>
-              <th>第 1 周跌幅 <i>α</i><sub>W1</sub></th>
+              <th>第 1 周跌幅</th>
               <th>恢复周次 <i>T</i><sub>90</sub>（历时 <i>D</i><sub>90</sub>）</th>
               <th>第 2 周 0–1 km vs 10–20 km 维持比</th>
             </tr>
@@ -912,7 +655,7 @@
               <td>0.987 vs 0.710</td>
             </tr>
             <tr>
-              <td><b>日本 · 宫城</b>（地震+海啸）</td>
+              <td><b>日本 · 宫城</b>（2011 东日本大地震）</td>
               <td>个人 GPS（距家距离）</td>
               <td>0.862（0.886）</td>
               <td>−32.9%</td>
@@ -920,7 +663,7 @@
               <td class="tag-good">1.145 vs 0.802</td>
             </tr>
             <tr>
-              <td><b>日本 · 岩手</b>（地震+海啸）</td>
+              <td><b>日本 · 岩手</b>（2011 东日本大地震）</td>
               <td>个人 GPS（距家距离）</td>
               <td>0.921（0.934）</td>
               <td>−20.8%</td>
@@ -954,22 +697,14 @@
           </tbody>
         </table>
       </div>
-
-      <div class="plain-box good">
-        <ul>
-          <li><b>同口径下跨国方向性复现清晰：</b>在相同 10–20 km 距离档与 6 周周度窗口下，纽约下曼哈顿第 1 周冲击跌幅（−57.0%）明显深于宫城（−32.9%）与福岛（−34.7%），但恢复周次反而更早（W3 vs W4，自谷底历时 2 周 vs 3 周），在同口径下印证了“冲击深度与恢复历时解耦”。</li>
-          <li><b>短距率先回稳与近距代偿一致复现：</b>至第 2 周，纽约下曼哈顿 0–1 km 短距出行已回升至 <b>0.932</b>，而 10–20 km 仍滞后于 <b>0.786</b>；未停电的上曼哈顿在 0–1 km 出现 <b>+3.2%</b>（0–5 km 达 +8.7%）的正向近距代偿。2024 年美国飓风 Helene / Milton 县级网络则作为补充背景，同样在灾后第 1 周观测到县内短距出行占比的同步微升（69.5% → 70.3% / 70.0%）。</li>
-        </ul>
-      </div>
-
       <div class="fig-wrap">
-        <a href="./figures/fig11_external_validation_sandy.png?v=20261221-val1" target="_blank" rel="noopener"><img src="./figures/fig11_external_validation_sandy.png?v=20261221-val1" loading="lazy" alt="纽约桑迪飓风下曼哈顿与上曼哈顿分距离恢复曲线及跨国多灾种对比图"></a>
-        <p class="fig-cap">图 11：A 2012 年纽约桑迪飓风下曼哈顿与上曼哈顿第 1–2 周分距离恢复曲线（补充方向性背景）；B 日本与美国多灾种冲击幅度与恢复周期的定性背景参照（6 周周度参照见上表）。</p>
+        <a href="./figures/fig11_external_validation_sandy.png?v=20261221-val1" target="_blank" rel="noopener"><img src="./figures/fig11_external_validation_sandy.png?v=20261221-val1" loading="lazy" alt="纽约桑迪飓风分距离恢复曲线及跨国多灾种补充背景"></a>
+        <p class="fig-cap">附图 S7：A 2012 年纽约桑迪飓风下曼哈顿与上曼哈顿第 1–2 周分距离恢复曲线（补充方向性背景）；B 日本与美国多灾种冲击与恢复的定性背景参照（6 周周度参照见上表）。</p>
       </div>
     </section>
 
     <footer>
-      <p>本报告仅展示五地区公开聚合统计、连续曲面拟合结果及经原点平移与随机旋转脱敏后的典型示意轨迹，不含个人身份编号、真实经纬度、隐私信息、模型源代码及具体解析函数形式。场所分类来自 OpenStreetMap 网格功能背景，反映日常活动可达性，不等同于 2011 年实际就诊量或营业额。</p>
+      <p>本报告仅展示五府县公开聚合统计及经原点平移与随机旋转脱敏后的典型示意轨迹，不含个人身份编号、真实经纬度、隐私信息、模型源代码及具体解析函数形式。功能分类来自 OpenStreetMap 网格功能背景，反映空间活动分布与移动调整，不等同于 2011 年实际设施开放状态或等量等质服务获得。</p>
       <p><a href="./explorer.html">进入交互式分周/分距离数据查询页 →</a></p>
     </footer>
   </main>
