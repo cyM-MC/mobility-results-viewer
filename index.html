@@ -266,16 +266,25 @@
     .tag-warn { color: var(--warn); font-weight: 700; }
     .cta-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       background: var(--accent-soft);
       border: 1px solid #c6e0ea;
       border-radius: 10px;
-      padding: 13px 18px;
-      margin: 14px 0;
+      padding: 12px 18px;
+      margin: 14px 0 18px;
+      font-size: 14px;
     }
+    @media (max-width: 720px) {
+      .cta-bar { flex-direction: column; align-items: flex-start; }
+    }
+    .table-note {
+      margin: 8px 0 14px;
+      font-size: 13.2px;
+      color: var(--muted);
+    }
+    .nowrap-table th, .nowrap-table td { white-space: nowrap; }
     .cta-btn {
       display: inline-block;
       background: var(--accent);
@@ -695,18 +704,17 @@
         <p style="margin:0;">正文聚焦核心对比组合，完整的底层聚合结果覆盖 <b>5 个府县 × 6 类 OSM 功能背景 × 4 类用户组（全部合格用户及短/中/长活动范围三组）× 7 个距家距离档（0–1 km 至 100+ km）× 灾后第 1–12 周</b>，均以灾前同星期几、共同有记录小时（至少 6 个共同小时）的匹配访问概率累计量计算 \(R = O / B\)（网页查询页以百分制 \(100R\) 展示，并同步给出 \(B\)、\(O\) 与 95% 区间）。</p>
       </div>
       <div class="cta-bar">
-        <span><b>交互式查询入口：</b>按任意地区、功能背景、用户组、距家距离档和灾后周次筛选逐周 \(B\)、\(O\)、\(R\) 明细与五地区同屏对比。</span>
+        <span><b>交互式查询入口：</b>按任意地区、功能背景、用户组、距离档与灾后周次查看逐周 \(B\)、\(O\)、\(R\) 明细及五地区对比。</span>
         <a class="cta-btn" href="./explorer.html">打开交互式数据查询页 →</a>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="nowrap-table">
           <thead>
             <tr>
               <th>府县（震中距近似）</th>
-              <th>短活动范围组 Short (km)</th>
-              <th>中活动范围组 Medium (km)</th>
-              <th>长活动范围组 Long (km)</th>
-              <th>分组指标定义</th>
+              <th>短活动范围 Short (km)</th>
+              <th>中活动范围 Medium (km)</th>
+              <th>长活动范围 Long (km)</th>
             </tr>
           </thead>
           <tbody>
@@ -715,7 +723,6 @@
               <td>\(S \le 3.7297\)</td>
               <td>\(3.7297 < S \le 9.4864\)</td>
               <td>\(S > 9.4864\)</td>
-              <td rowspan="5">基于震前（2011-01-12 至 02-08，08:00–20:00）每日最远距家距离的中位数 \(S\)（至少 7 个有效日），在各地区内部按 \(1/3\) 与 \(2/3\) 分位数划分。</td>
             </tr>
             <tr>
               <td><b>福岛 / Fukushima</b>（177 km）</td>
@@ -744,6 +751,7 @@
           </tbody>
         </table>
       </div>
+      <p class="table-note"><b>分组指标定义：</b>基于震前（2011-01-12 至 02-08，08:00–20:00）每日最远距家距离的中位数 \(S\)（至少 7 个有效日），在各地区内部按 \(1/3\) 与 \(2/3\) 分位数划分。</p>
       <details class="atlas-item">
         <summary>展开查看：宫城 · 六类功能背景 12 周分距离 Resilience 热图</summary>
         <a href="./figures/miyagi_heatmap.png" target="_blank" rel="noopener"><img src="./figures/miyagi_heatmap.png" loading="lazy" alt="宫城六类功能背景分距离逐周Resilience热图"></a>
